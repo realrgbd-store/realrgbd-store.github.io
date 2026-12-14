@@ -3,6 +3,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Real RGBD | বাংলা গল্প ও ডিজিটাল ক্রিয়েটর স্টোর</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='url(%23g)'%3ER%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Real RGBD | বাংলা গল্প ও ডিজিটাল ক্রিয়েটর স্টোর">
+  <meta property="og:description" content="হৃদয় ছুঁয়ে যাওয়া বাংলা গল্প, ই-বুক ও ডিজিটাল ক্রিয়েটর রিসোর্স স্টোর।">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://xiralok3-cloud.github.io/my-website/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://xiralok3-cloud.github.io/my-website/preview.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts for Clean Bengali & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,7 +189,7 @@
     <div class="space-y-6">
       <div class="flex items-center justify-between px-1">
         <a href="#" onclick="resetStoreFilters()" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 shadow-inner group-hover:border-emerald-500/50 transition-colors">
+          <div id="rail-brand-logo-box" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 shadow-inner group-hover:border-emerald-500/50 transition-colors overflow-hidden">
             <span class="text-xl font-extrabold tracking-tight rgb-text">R</span>
           </div>
           <span id="rail-brand-title" class="rail-brand-text text-lg font-bold tracking-tight text-white">Real <span class="rgb-text">RGBD</span></span>
@@ -360,7 +367,7 @@
         </button>
 
         <a href="#" onclick="resetStoreFilters()" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-lg lg:hidden">
+          <div id="nav-brand-logo-box" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-lg lg:hidden overflow-hidden">
             <span class="font-extrabold text-base rgb-text">R</span>
           </div>
           <span id="nav-brand-name" class="text-xl font-bold tracking-tight text-white">Real <span class="rgb-text">RGBD</span></span>
@@ -843,7 +850,7 @@
   <footer class="border-t border-zinc-800/80 py-10 pb-24 sm:pb-12 bg-darkBg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+        <div id="footer-brand-logo-box" class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden">
           <span class="font-extrabold text-sm rgb-text">R</span>
         </div>
         <span id="footer-brand-name" class="text-lg font-bold text-white">Real <span class="rgb-text">RGBD</span></span>
@@ -2207,6 +2214,27 @@
                 <i class="fa-solid fa-pen-to-square mr-1.5"></i>ওয়েবসাইটের লেখা, ব্যাজ ও চ্যানেল লিংক
               </h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2 bg-zinc-950/60 border border-zinc-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div id="admin-site-logo-preview" class="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center overflow-hidden shrink-0">
+                      <span class="font-extrabold text-lg rgb-text">R</span>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-white">ওয়েবসাইট লোগো ও ব্রাউজার ট্যাব আইকন (Favicon)</label>
+                      <p class="text-[11px] text-zinc-400">লোগো আপলোড করলে সাইটের হেডার, ফুটার ও ব্রাউজার ট্যাবে দেখাবে।</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <label class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                      <i class="fa-solid fa-upload"></i>
+                      <span>লোগো আপলোড</span>
+                      <input type="file" accept="image/*" onchange="handleSiteLogoUpload(this)" class="hidden">
+                    </label>
+                    <button type="button" onclick="resetSiteLogo()" class="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold cursor-pointer">
+                      রিসেট
+                    </button>
+                  </div>
+                </div>
                 <div>
                   <label class="block text-xs text-zinc-400 mb-1">চ্যানেল বা স্টোরের নাম</label>
                   <input type="text" id="set-brand-name" required="" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
@@ -3228,6 +3256,20 @@
     function renderEntireSite() {
       const s = cmsData.settings;
       document.title = `${s.brandName} | বাংলা গল্প ও ডিজিটাল ক্রিয়েটর স্টোর`;
+
+      const defaultFav = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='url(%23g)'%3ER%3C/text%3E%3C/svg%3E";
+      const favEl = document.getElementById('site-favicon');
+      if (favEl) {
+        favEl.type = s.siteLogo ? 'image/png' : 'image/svg+xml';
+        favEl.href = s.siteLogo || defaultFav;
+      }
+      const logoImgHtml = s.siteLogo ? `<img src="${s.siteLogo}" alt="Logo" class="w-full h-full object-cover">` : null;
+      const railLogoBox = document.getElementById('rail-brand-logo-box');
+      const navLogoBox = document.getElementById('nav-brand-logo-box');
+      const footLogoBox = document.getElementById('footer-brand-logo-box');
+      if (railLogoBox) railLogoBox.innerHTML = logoImgHtml || '<span class="text-xl font-extrabold tracking-tight rgb-text">R</span>';
+      if (navLogoBox) navLogoBox.innerHTML = logoImgHtml || '<span class="font-extrabold text-base rgb-text">R</span>';
+      if (footLogoBox) footLogoBox.innerHTML = logoImgHtml || '<span class="font-extrabold text-sm rgb-text">R</span>';
 
       const brandParts = s.brandName.split(' ');
       if (brandParts.length > 1) {
@@ -4383,7 +4425,9 @@
         }
       } catch (e) {}
       if (isFirebaseReady && rtdb) {
-        rtdb.ref('orders').push(newOrderObj).catch((err) => {
+        rtdb.ref('orders').push(newOrderObj).then(() => {
+          pingAutoVerifier();
+        }).catch((err) => {
           console.error('Firebase order push error:', err);
         });
       }
@@ -5226,6 +5270,12 @@
       if (eb) eb.checked = s.enableBkash !== false;
       if (en) en.checked = s.enableNagad !== false;
       if (ep) ep.checked = s.enablePaypal !== false;
+      const logoPrev = document.getElementById('admin-site-logo-preview');
+      if (logoPrev) {
+        logoPrev.innerHTML = s.siteLogo
+          ? `<img src="${s.siteLogo}" alt="Logo" class="w-full h-full object-cover">`
+          : '<span class="font-extrabold text-lg rgb-text">R</span>';
+      }
       document.getElementById('set-whatsapp').value = s.whatsapp;
       document.getElementById('set-delivery-mode').value = s.deliveryMode || 'instant';
       document.getElementById('set-brand-name').value = s.brandName;
@@ -5358,6 +5408,43 @@
       };
       persistCMSData();
       showToast('ওয়েবসাইটের সব লেখা সফলভাবে সেভ হয়েছে!');
+    }
+
+    function handleSiteLogoUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const size = 192;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, size, size);
+          const scale = Math.min(size / img.width, size / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+          const dataUrl = canvas.toDataURL('image/png', 0.9);
+          cmsData.settings.siteLogo = dataUrl;
+          persistCMSData();
+          populateAdminSettingsForm();
+          renderEntireSite();
+          showToast('ওয়েবসাইটের লোগো ও ট্যাব আইকন সেভ হয়েছে!');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetSiteLogo() {
+      cmsData.settings.siteLogo = '';
+      persistCMSData();
+      populateAdminSettingsForm();
+      renderEntireSite();
+      showToast('লোগো ডিফল্ট অবস্থায় ফিরিয়ে আনা হয়েছে।');
     }
 
     function saveSiteSettings(event) {
@@ -5629,6 +5716,7 @@
                 verifiedAt: Date.now(),
                 paidAmount: order.paidAmount,
                 remainingAmount: 0,
+                soldCounted: true,
                 matchedSmsKey: res.sms ? (res.sms._fbKey || '') : ''
               }).catch(e => console.error('Auto-approve order error:', e));
             }
@@ -5664,16 +5752,23 @@
     function updateOrderStatus(orderId, newStatus) {
       const order = liveOrdersCache.find(o => o.orderId === orderId);
       if (!order) return;
+      const wasApproved = order.status === 'Approved';
       order.status = newStatus;
       order.verifiedAt = Date.now();
+      if (newStatus === 'Approved' && !wasApproved && !order.soldCounted && !order._soldCounted) {
+        incrementOrderSoldCounts(order);
+        order.soldCounted = true;
+      }
       try {
         localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrdersCache));
       } catch (e) {}
       if (isFirebaseReady && rtdb && order._fbKey) {
-        rtdb.ref(`orders/${order._fbKey}`).update({
+        const patchObj = {
           status: newStatus,
           verifiedAt: Date.now()
-        }).catch(err => console.error('Order status update error:', err));
+        };
+        if (order.soldCounted) patchObj.soldCounted = true;
+        rtdb.ref(`orders/${order._fbKey}`).update(patchObj).catch(err => console.error('Order status update error:', err));
       }
       if (isFirebaseReady && rtdb) {
         rtdb.ref(`orderStatus/${cleanOrderKey(order.orderId)}`).set({
@@ -6056,17 +6151,26 @@
     }
 
     function incrementOrderSoldCounts(orderObj) {
-      if (!orderObj || orderObj._soldCounted) return;
+      if (!orderObj || orderObj._soldCounted || orderObj.soldCounted) return;
       orderObj._soldCounted = true;
-      const items = Array.isArray(orderObj.items) ? orderObj.items : [];
+      orderObj.soldCounted = true;
+      const items = Array.isArray(orderObj.items) && orderObj.items.length
+        ? orderObj.items
+        : (orderObj.productTitle ? [{ title: orderObj.productTitle }] : []);
       items.forEach(item => {
-        if (!item.id) return;
-        liveSoldStats[item.id] = (parseInt(liveSoldStats[item.id], 10) || 0) + 1;
+        let pid = item.id;
+        if (!pid && item.title && Array.isArray(cmsData.products)) {
+          const found = cmsData.products.find(p => String(p.title || '').trim() === String(item.title || '').trim());
+          if (found) pid = found.id;
+        }
+        if (!pid) return;
+        liveSoldStats[pid] = (parseInt(liveSoldStats[pid], 10) || 0) + 1;
         if (isFirebaseReady && rtdb) {
-          rtdb.ref(`productStats/${item.id}/soldCount`).transaction(curr => (Number(curr) || 0) + 1).catch(() => {});
+          rtdb.ref(`productStats/${pid}/soldCount`).transaction(curr => (Number(curr) || 0) + 1).catch(() => {});
         }
       });
       try { localStorage.setItem(SOLD_STATS_KEY, JSON.stringify(liveSoldStats)); } catch (e) {}
+      if (typeof renderStorefront === 'function') renderStorefront();
     }
 
     function getProductRatingSummary(productId) {
@@ -6281,6 +6385,18 @@
       receiptWaitTimerInterval = setInterval(updateTick, 1000);
     }
 
+    const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxzsFEYZGZ0T4v3S6v0uEwh1YJUA2tFA-eYZbZLwrSXF6fJ7nM6s2KPLmtoiG0KoeI/exec";
+    function pingAutoVerifier() {
+      try {
+        fetch(APPS_SCRIPT_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'match' })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
     function submitRemainingPaymentTrx() {
       const inp = document.getElementById('remaining-trx-input');
       const newTrx = (inp ? inp.value : '').trim().toUpperCase();
@@ -6300,7 +6416,11 @@
       if (cacheTarget) {
         cacheTarget.extraTrx = newTrx;
         if (isFirebaseReady && rtdb && cacheTarget._fbKey) {
-          rtdb.ref(`orders/${cacheTarget._fbKey}`).update({ extraTrx: newTrx }).catch(() => {});
+          rtdb.ref(`orders/${cacheTarget._fbKey}`).update({ extraTrx: newTrx }).then(() => {
+            pingAutoVerifier();
+          }).catch(() => {});
+        } else {
+          pingAutoVerifier();
         }
       }
       if (inp) inp.value = '';
