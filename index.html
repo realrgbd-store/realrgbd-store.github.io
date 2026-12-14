@@ -168,6 +168,7 @@
   <!-- Firebase App & Realtime Database SDK (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 lg:pl-[68px]" style="">
 
@@ -269,7 +270,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span class="text-[11px] font-bold text-white tracking-wide">সাম্প্রতিক ক্রেতাদের তালিকা</span>
+          <span id="ui-buyers-widget-title" class="text-[11px] font-bold text-white tracking-wide">সাম্প্রতিক ক্রেতাদের তালিকা</span>
         </div>
         <button type="button" onclick="toggleBuyersWidget()" id="buyers-toggle-btn" class="text-zinc-400 hover:text-white text-xs px-1 cursor-pointer" title="মিনিমাইজ / বড় করুন">
           <i class="fa-solid fa-chevron-down"></i>
@@ -332,7 +333,7 @@
   <!-- ========================================================= -->
   <a id="floating-whatsapp-btn" href="https://wa.me/8801606484476?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%20Real%20RGBD!%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%B0%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF%20%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%8B%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%9F%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" title="WhatsApp-এ সরাসরি মেসেজ করুন" class="wa-float-btn fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-zinc-950 font-extrabold px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-transform hover:scale-105 active:scale-95">
     <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl text-white drop-shadow"></i>
-    <span class="hidden sm:inline text-xs sm:text-sm text-white drop-shadow">মেসেজ করুন</span>
+    <span id="ui-wa-float-text" class="hidden sm:inline text-xs sm:text-sm text-white drop-shadow">মেসেজ করুন</span>
   </a>
 
   <!-- Toast Notification -->
@@ -371,18 +372,18 @@
       <div class="flex items-center gap-2.5 sm:gap-3">
         <button type="button" onclick="openMyOrdersModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white transition-colors cursor-pointer">
           <i class="fa-solid fa-cloud-arrow-down text-emerald-400"></i>
-          <span>আমার ডাউনলোড</span>
+          <span id="ui-nav-downloads-text">আমার ডাউনলোড</span>
         </button>
 
         <button type="button" onclick="openCartDrawer()" id="top-cart-btn" class="relative bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/90 text-white px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all shadow-lg cursor-pointer group">
           <i class="fa-solid fa-cart-shopping text-emerald-400 group-hover:scale-110 transition-transform"></i>
-          <span class="text-xs sm:text-sm font-semibold">কার্ট</span>
+          <span id="ui-nav-cart-text" class="text-xs sm:text-sm font-semibold">কার্ট</span>
           <span id="cart-badge-count" class="min-w-[22px] h-[22px] px-1.5 rounded-full rgb-glow-btn text-white text-xs font-bold flex items-center justify-center shadow">0</span>
         </button>
 
         <a id="nav-yt-link" href="https://www.youtube.com/channel/UCm1lu3zowyW672TclJbFKNw" target="_blank" rel="noopener noreferrer" class="hidden sm:flex bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl items-center gap-2 transition-all shadow-lg shadow-red-600/20">
           <i class="fa-brands fa-youtube text-base"></i>
-          <span>সাবস্ক্রাইব</span>
+          <span id="ui-nav-subscribe-text">সাবস্ক্রাইব</span>
         </a>
       </div>
     </div>
@@ -411,11 +412,11 @@
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-12">
         <a href="#store" class="w-full sm:w-auto rgb-glow-btn text-white font-extrabold px-9 py-4 sm:px-11 sm:py-5 rounded-2xl shadow-2xl shadow-emerald-500/25 hover:scale-[1.03] active:scale-[0.99] transition-all flex items-center justify-center gap-3 text-lg sm:text-xl tracking-wide ring-2 ring-white/15">
           <i class="fa-solid fa-bag-shopping text-xl sm:text-2xl"></i>
-          <span>ডিজিটাল স্টোর দেখুন</span>
+          <span id="ui-hero-cta1-text">ডিজিটাল স্টোর দেখুন</span>
         </a>
         <a id="hero-yt-link" href="https://www.youtube.com/channel/UCm1lu3zowyW672TclJbFKNw" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 border-2 border-zinc-700/90 hover:border-red-500/60 text-white font-bold px-8 py-4 sm:px-9 sm:py-5 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3 text-base sm:text-lg">
           <i class="fa-solid fa-play text-red-500 text-lg sm:text-xl"></i>
-          <span>ইউটিউব চ্যানেল ভিজিট করুন</span>
+          <span id="ui-hero-cta2-text">ইউটিউব চ্যানেল ভিজিট করুন</span>
         </a>
       </div>
 
@@ -445,7 +446,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6">
       <div class="bg-zinc-950/70 border border-zinc-800/90 rounded-3xl p-4 sm:p-9 shadow-2xl">
         <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Real RGBD এক্সক্লুসিভ স্টোর প্যানেল</span>
+          <span id="ui-store-eyebrow" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Real RGBD এক্সক্লুসিভ স্টোর প্যানেল</span>
           <h2 id="store-section-title" class="text-2xl sm:text-4xl font-bold text-white mt-1.5">গল্পের বই (Readers)</h2>
           <p id="store-section-subtitle" class="text-zinc-400 text-xs sm:text-base mt-2">হৃদয় ছুঁয়ে যাওয়া অপ্রকাশিত বাংলা গল্পের ই-বুক, অডিও স্টোরি এবং ডিজিটাল গিফট কার্ড।</p>
 
@@ -555,8 +556,8 @@
   <section id="faq" class="py-14 sm:py-20 border-t border-zinc-800/60 bg-zinc-950/40">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
-        <p class="text-sm text-zinc-400 mt-2">কেনার আগে আপনার সাধারণ প্রশ্নগুলোর উত্তর জেনে নিন</p>
+        <h2 id="ui-faq-title" class="text-2xl sm:text-3xl font-bold text-white">সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+        <p id="ui-faq-subtitle" class="text-sm text-zinc-400 mt-2">কেনার আগে আপনার সাধারণ প্রশ্নগুলোর উত্তর জেনে নিন</p>
       </div>
 
       <div class="space-y-3" id="faq-container">
@@ -602,10 +603,10 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
-              <span>Real RGBD লাইভ ইউটিউব ফিড</span>
+              <span id="ui-videos-eyebrow">Real RGBD লাইভ ইউটিউব ফিড</span>
               <span id="yt-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] border border-emerald-500/30"><i class="fa-solid fa-circle-check mr-1"></i>লাইভ আপডেটেড</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">আমাদের ভাইরাল ও সর্বশেষ গল্পসমূহ</h2>
+            <h2 id="ui-videos-title" class="text-2xl sm:text-3xl font-bold text-white mt-1">আমাদের ভাইরাল ও সর্বশেষ গল্পসমূহ</h2>
           </div>
           <div class="flex items-center gap-3">
             <button type="button" onclick="syncYouTubeChannelRealtime(true)" class="text-xs bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
@@ -613,7 +614,7 @@
               <span>রিফ্রেশ ফিড</span>
             </button>
             <a id="stories-all-link" href="https://www.youtube.com/channel/UCm1lu3zowyW672TclJbFKNw" target="_blank" rel="noopener noreferrer" class="text-sm text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors">
-              <span>সব ভিডিও দেখুন</span>
+              <span id="ui-videos-all-text">সব ভিডিও দেখুন</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
           </div>
@@ -907,7 +908,7 @@
       <div class="px-6 py-4 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h3 class="font-bold text-white text-base">নিরাপদ ডিজিটাল চেকআউট</h3>
+          <h3 id="ui-checkout-title" class="font-bold text-white text-base">নিরাপদ ডিজিটাল চেকআউট</h3>
         </div>
         <button type="button" onclick="closeCheckout()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
@@ -966,11 +967,23 @@
         <label class="block text-xs font-semibold text-zinc-400 mb-2">পেমেন্ট মাধ্যম সিলেক্ট করুন:</label>
         <div class="grid grid-cols-3 gap-2 mb-4">
           <button type="button" id="btn-bkash" onclick="selectPayment('bkash')" class="py-2.5 px-2 rounded-xl border-2 border-pink-500 bg-pink-500/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer">
-            <span class="w-2.5 h-2.5 rounded-full bg-pink-500 shrink-0"></span>
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="7" fill="#E2136E"/>
+              <path d="M15.2 6.5L10.8 14.3L16.4 16.5L15.2 6.5Z" fill="#FFFFFF"/>
+              <path d="M15.2 6.5L22.5 13.6L16.4 16.5L15.2 6.5Z" fill="#FFD1E4"/>
+              <path d="M10.8 14.3L7.5 18.8L13.7 19.6L16.4 16.5L10.8 14.3Z" fill="#FFC0DB"/>
+              <path d="M16.4 16.5L13.7 19.6L18.6 25.5L22.5 13.6L16.4 16.5Z" fill="#FFFFFF"/>
+              <path d="M22.5 13.6L25.5 15.2L21.8 18.8L18.6 25.5L22.5 13.6Z" fill="#FFB0D2"/>
+            </svg>
             <span>bKash</span>
           </button>
           <button type="button" id="btn-nagad" onclick="selectPayment('nagad')" class="py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer">
-            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="7" fill="#F26522"/>
+              <circle cx="16" cy="16" r="9" fill="#FFFFFF"/>
+              <path d="M16 9.5C13.5 12.2 12.2 14.6 12.2 17.2C12.2 19.8 13.9 21.8 16 21.8C18.1 21.8 19.8 19.8 19.8 17.2C19.8 14.6 18.5 12.2 16 9.5Z" fill="#ED1C24"/>
+              <path d="M16 13.2C14.8 14.8 14.2 16.2 14.2 17.7C14.2 19.1 15 20.2 16 20.2C17 20.2 17.8 19.1 17.8 17.7C17.8 16.2 17.2 14.8 16 13.2Z" fill="#F7941D"/>
+            </svg>
             <span>Nagad</span>
           </button>
           <button type="button" id="btn-paypal" onclick="selectPayment('paypal')" class="py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer">
@@ -994,7 +1007,20 @@
           <p id="payment-note-text" class="text-[11px] text-zinc-400 mt-2 leading-relaxed">* উপরের নম্বরে <strong class="text-white">৳<span id="instruction-amount">৯৯</span></strong> Send Money করে নিচের ফর্মে Transaction ID দিন।</p>
         </div>
 
-        <form onsubmit="submitOrder(event)" class="space-y-3">
+        <!-- Step 1 Action Bar: "Pay করেছি" + "টিউটোরিয়াল দেখুন" -->
+        <div id="pay-action-bar" class="grid grid-cols-2 gap-2.5 mb-2">
+          <button type="button" onclick="revealPaymentVerifyForm()" class="py-3 px-3 rounded-xl rgb-glow-btn text-white font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="ui-pay-done-btn-text">Pay করেছি</span>
+          </button>
+          <button type="button" onclick="openTutorialModal()" class="py-3 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-300 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-circle-play text-red-400"></i>
+            <span id="ui-tutorial-btn-text">টিউটোরিয়াল দেখুন</span>
+          </button>
+        </div>
+
+        <!-- Step 2 Verification Form (Hidden until user clicks "Pay করেছি") -->
+        <form id="checkout-verify-form" onsubmit="submitOrder(event)" class="hidden space-y-3 pt-3 border-t border-zinc-800 mt-3">
           <div>
             <label class="block text-xs font-medium text-zinc-300 mb-1">আপনার নাম * <span class="text-[10px] text-zinc-500">(সাইটে দৃশ্যমান)</span></label>
             <input type="text" id="cust-name" required="" placeholder="যেমন: তানভীর আহমেদ" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors">
@@ -1005,9 +1031,22 @@
             <input type="text" id="cust-contact" required="" placeholder="016XXXXXXXX" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors">
           </div>
 
+          <!-- 2 Verification Options: Transaction ID OR Last 4 Digits (4h valid) -->
           <div>
-            <label class="block text-xs font-medium text-zinc-300 mb-1">Transaction ID (TrxID / PayPal ID) *</label>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">কীভাবে পেমেন্ট যাচাই করতে চান? *</label>
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <button type="button" id="vtype-trx-btn" onclick="selectVerificationType('trx')" class="py-2 px-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-hashtag text-emerald-400"></i>
+                <span>Transaction ID</span>
+              </button>
+              <button type="button" id="vtype-last4-btn" onclick="selectVerificationType('last4')" class="py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-mobile-screen text-amber-400"></i>
+                <span>নম্বরের শেষ ৪ ডিজিট</span>
+              </button>
+            </div>
+            <label id="cust-trx-label" class="block text-xs font-medium text-zinc-300 mb-1">Transaction ID (TrxID / PayPal ID) *</label>
             <input type="text" id="cust-trx" required="" placeholder="যেমন: BGH78K92PL" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase font-mono outline-none transition-colors">
+            <p id="cust-last4-note" class="hidden text-[11px] text-amber-300/90 mt-1">* যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ ৪টি সংখ্যা দিন (সতর্কতা: ৪ ঘণ্টার মধ্যে যাচাই না হলে শুধু TrxID অপশন চালু থাকবে)।</p>
           </div>
 
           <button type="submit" class="w-full mt-2 py-3 px-4 rounded-xl rgb-glow-btn text-white font-bold text-sm shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
@@ -1060,6 +1099,23 @@
           স্টোরে ফিরে যান
         </button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- Tutorial Video Modal -->
+  <div id="tutorial-modal" onclick="if(event.target===this) closeTutorialModal()" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="bg-cardBg border border-zinc-800 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-circle-play text-red-400"></i>
+          <span>পেমেন্ট ও অর্ডার করার টিউটোরিয়াল</span>
+        </h3>
+        <button type="button" onclick="closeTutorialModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="tutorial-player-container" class="p-4 sm:p-5 bg-darkBg"></div>
     </div>
   </div>
 
@@ -1127,24 +1183,31 @@
     </div>
   </div>
 
-  <!-- Admin PIN Login Modal -->
+  <!-- Admin Firebase Auth Login Modal -->
   <div id="admin-auth-modal" onclick="if(event.target===this) closeAdminAuth()" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
     <div class="bg-cardBg border border-zinc-800 w-full max-w-sm rounded-2xl p-6 shadow-2xl text-center">
       <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-700 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-4">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <h3 class="text-lg font-bold text-white">Admin Panel লগইন</h3>
-      <p class="text-xs text-zinc-400 mt-1 mb-5">ওয়েবসাইট এডিট করতে আপনার Admin Password দিন</p>
+      <p class="text-xs text-zinc-400 mt-1 mb-5">আপনার Firebase Admin Email ও Password দিয়ে লগইন করুন</p>
       
-      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
-        <input type="password" id="admin-pin-input" required="" placeholder="•••••••" maxlength="20" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-center text-xl tracking-[0.3em] text-white font-mono outline-none">
-        <p id="admin-pin-error" class="text-xs text-red-400 hidden">ভুল পাসওয়ার্ড দিয়েছেন! আবার চেষ্টা করুন।</p>
-        <div class="flex gap-2.5">
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-3.5 text-left">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Admin Email</label>
+          <input type="email" id="admin-email-input" required="" placeholder="admin@example.com" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Password</label>
+          <input type="password" id="admin-password-input" required="" placeholder="••••••••" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+        </div>
+        <p id="admin-auth-error" class="text-xs text-red-400 text-center hidden">ইমেইল বা পাসওয়ার্ড সঠিক নয়!</p>
+        <div class="flex gap-2.5 pt-1">
           <button type="button" onclick="closeAdminAuth()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-semibold cursor-pointer">
             বাতিল
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl rgb-glow-btn text-white text-sm font-bold shadow-lg cursor-pointer">
-            প্রবেশ করুন
+          <button type="submit" id="admin-auth-submit-btn" class="flex-1 py-2.5 rounded-xl rgb-glow-btn text-white text-sm font-bold shadow-lg cursor-pointer">
+            লগইন করুন
           </button>
         </div>
       </form>
@@ -1169,7 +1232,11 @@
         <div class="flex items-center gap-2">
           <button type="button" onclick="exportStandaloneHTML()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-lg cursor-pointer">
             <i class="fa-solid fa-download"></i>
-            <span>আপডেটেড HTML ডাউনলোড</span>
+            <span class="hidden sm:inline">আপডেটেড HTML ডাউনলোড</span>
+          </button>
+          <button type="button" onclick="adminLogout()" class="bg-red-950/70 hover:bg-red-900/80 border border-red-500/30 text-red-300 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer" title="লগআউট">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">লগআউট</span>
           </button>
           <button type="button" onclick="closeAdminDashboard()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
@@ -1194,6 +1261,9 @@
         <button type="button" onclick="switchAdminTab('orders', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
           <i class="fa-solid fa-receipt mr-1.5 text-blue-400"></i>অর্ডার ও ক্রেতার নম্বর
         </button>
+        <button type="button" onclick="switchAdminTab('verification', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
+          <i class="fa-solid fa-shield-check mr-1.5 text-emerald-400"></i>পেমেন্ট ও SMS ভেরিফিকেশন <span id="admin-pending-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+        </button>
         <button type="button" onclick="switchAdminTab('videos', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
           <i class="fa-brands fa-youtube mr-1.5 text-red-400"></i>ইউটিউব ও ভিডিও
         </button>
@@ -1202,6 +1272,9 @@
         </button>
         <button type="button" onclick="switchAdminTab('faqs', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
           <i class="fa-solid fa-circle-question mr-1.5 text-purple-400"></i>FAQ ও ফুটার
+        </button>
+        <button type="button" onclick="switchAdminTab('texts', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
+          <i class="fa-solid fa-font mr-1.5 text-cyan-400"></i>সব লেখা এডিট
         </button>
       </div>
 
@@ -1747,6 +1820,111 @@
         <!-- ========================================================= -->
         <!-- TAB 4: REAL-TIME YOUTUBE SYNC & VIDEOS PANEL              -->
         <!-- ========================================================= -->
+        <div id="tab-verification" class="admin-tab-content space-y-6 hidden">
+          <!-- Summary Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5">
+              <div class="text-[11px] text-zinc-400">মোট অর্ডার</div>
+              <div id="stat-total-orders" class="text-xl font-bold text-white mt-0.5">0</div>
+            </div>
+            <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-300">ভেরিফায়েড (Approved)</div>
+              <div id="stat-approved-orders" class="text-xl font-bold text-emerald-400 mt-0.5">0</div>
+            </div>
+            <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-3.5">
+              <div class="text-[11px] text-amber-300">অপেক্ষমাণ (Pending)</div>
+              <div id="stat-pending-orders" class="text-xl font-bold text-amber-400 mt-0.5">0</div>
+            </div>
+            <div class="bg-cyan-950/30 border border-cyan-500/30 rounded-xl p-3.5">
+              <div class="text-[11px] text-cyan-300">মোট আসা SMS</div>
+              <div id="stat-total-sms" class="text-xl font-bold text-cyan-400 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Auto-Approve & Manual Match Controls -->
+          <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i>
+                <span>অটোমেটিক TrxID ও টাকা ম্যাচিং</span>
+              </h4>
+              <p class="text-xs text-zinc-400 mt-1">আপনার সিম থেকে আসা bKash/Nagad SMS এবং কাস্টমারের দেওয়া TrxID + টাকা মিলে গেলে অর্ডার স্বয়ংক্রিয়ভাবে Approved হয়ে যাবে।</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <label class="flex items-center gap-2 cursor-pointer bg-darkBg border border-zinc-700 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-200">
+                <input type="checkbox" id="toggle-auto-approve" onchange="toggleAutoApproveSetting(this.checked)" class="accent-emerald-500 w-4 h-4">
+                <span>অটো-অ্যাপ্রুভ চালু</span>
+              </label>
+              <button type="button" onclick="runAutoTrxMatching(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-rotate"></i>
+                <span>এখনই ম্যাচ করুন</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Manual SMS Paste / Test Box -->
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h5 class="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+                <i class="fa-solid fa-comment-sms text-pink-400"></i>
+                <span>ফোনের bKash / Nagad SMS পেস্ট করুন (ম্যানুয়াল বা টেস্ট)</span>
+              </h5>
+              <button type="button" onclick="fillSampleBkashSms()" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer">
+                টেস্ট SMS বসিয়ে দেখুন
+              </button>
+            </div>
+            <textarea id="manual-sms-input" rows="2" placeholder="এখানে bKash বা Nagad থেকে আসা মেসেজটি পেস্ট করুন (যেমন: You have received Tk 250.00 from 017... TrxID BKA7X9M2Q1...)" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-emerald-500 focus:outline-none"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="submitManualSms()" class="px-4 py-2 rounded-xl rgb-glow-btn text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-plus"></i>
+                <span>SMS যোগ ও অটো-ম্যাচ করুন</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone SMS Auto-Forward Setup (No-Coding Guide) -->
+          <div class="bg-blue-950/20 border border-blue-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="font-bold text-blue-300 text-xs sm:text-sm flex items-center gap-2">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>ফোন থেকে অটোমেটিক SMS ওয়েবসাইটে আনার সেটআপ (কোডিং ছাড়াই)</span>
+              </h5>
+            </div>
+            <ol class="text-xs text-zinc-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+              <li>আপনার যে ফোনে bKash/Nagad সিম আছে, তাতে Play Store থেকে <strong>SMS Forwarder</strong> (বা <strong>MacroDroid</strong>) অ্যাপ ইনস্টল করুন।</li>
+              <li>অ্যাপে গিয়ে নতুন একটি <strong>Webhook / HTTP POST</strong> রুল তৈরি করুন (Sender ফিল্টারে <code>bKash</code>, <code>Nagad</code> লিখুন)।</li>
+              <li><strong>URL</strong>-এর ঘরে নিচের লিংকটি কপি করে বসান:</li>
+            </ol>
+            <div class="flex items-center gap-2 bg-darkBg border border-zinc-700 rounded-xl p-2.5">
+              <code id="sms-webhook-url" class="text-[11px] text-emerald-400 font-mono break-all flex-1">https://website-bc6c8-default-rtdb.firebaseio.com/smsLogs.json</code>
+              <button type="button" onclick="copyTextValue('https://website-bc6c8-default-rtdb.firebaseio.com/smsLogs.json', 'Webhook লিংক কপি হয়েছে!')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-semibold shrink-0 cursor-pointer">
+                কপি
+              </button>
+            </div>
+            <p class="text-[11px] text-zinc-400">৪. Method হিসেবে <strong>POST</strong> এবং JSON Body-তে নিচের কোডটি কপি করে বসিয়ে দিন (অ্যাপের মেসেজ ভ্যারিয়েবল <code>%msg%</code> বা <code>[message]</code> ব্যবহার করুন):</p>
+            <div class="flex items-center gap-2 bg-darkBg border border-zinc-700 rounded-xl p-2.5">
+              <code id="sms-webhook-body" class="text-[11px] text-amber-300 font-mono break-all flex-1">{"rawText": "%msg%", "sender": "%from%", "source": "android_app"}</code>
+              <button type="button" onclick="copyTextValue('{&quot;rawText&quot;: &quot;%msg%&quot;, &quot;sender&quot;: &quot;%from%&quot;, &quot;source&quot;: &quot;android_app&quot;}', 'JSON Body কপি হয়েছে!')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-semibold shrink-0 cursor-pointer">
+                কপি
+              </button>
+            </div>
+          </div>
+
+          <!-- Incoming SMS Logs List -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base">আগত পেমেন্ট SMS লগ (<span id="admin-sms-count">0</span>)</h4>
+                <p class="text-[11px] text-zinc-400">ফোন থেকে আসা বা পেস্ট করা সব bKash/Nagad/Rocket মেসেজ এখানে দেখাবে।</p>
+              </div>
+              <button type="button" onclick="clearSmsLogs()" class="px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/60 border border-red-500/30 text-red-300 text-xs font-semibold cursor-pointer">
+                SMS লগ ক্লিয়ার
+              </button>
+            </div>
+            <div id="admin-sms-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
         <div id="tab-videos" class="admin-tab-content space-y-6 hidden">
           <div class="bg-red-950/20 border border-red-500/30 rounded-2xl p-5">
             <h4 class="font-bold text-white text-sm sm:text-base mb-2 flex items-center gap-2">
@@ -1941,14 +2119,39 @@
               </div>
             </div>
 
-            <!-- Security Password Change -->
-            <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-              <h4 class="font-bold text-white text-sm sm:text-base mb-3 text-amber-400">
-                <i class="fa-solid fa-key mr-1.5"></i>Admin পাসওয়ার্ড পরিবর্তন
+            <!-- Checkout Tutorial Video / Link -->
+            <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-4">
+              <h4 class="font-bold text-white text-sm sm:text-base text-red-400">
+                <i class="fa-solid fa-circle-play mr-1.5"></i>পেমেন্ট টিউটোরিয়াল ভিডিও বা লিংক (চেকআউট প্যানেল)
               </h4>
-              <div class="max-w-xs">
-                <label class="block text-xs text-zinc-400 mb-1">নতুন Admin Password সেট করুন</label>
-                <input type="text" id="set-admin-pin" required="" maxlength="20" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white font-mono outline-none">
+              <p class="text-xs text-zinc-400">কাস্টমাররা চেকআউটে "টিউটোরিয়াল দেখুন" বাটনে ক্লিক করলে এই ভিডিওটি দেখতে পাবে। YouTube/Drive লিংক দিন অথবা সরাসরি ছোট ভিডিও আপলোড করুন।</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">টিউটোরিয়াল ভিডিও লিংক (YouTube / Drive / MP4)</label>
+                  <input type="url" id="set-tutorial-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-darkBg border border-zinc-700 focus:border-red-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">অথবা সরাসরি ভিডিও আপলোড করুন (MP4 / WebM)</label>
+                  <div class="flex items-center gap-2">
+                    <input type="file" id="set-tutorial-file" accept="video/*" onchange="handleTutorialVideoUpload(event)" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-600 file:text-white hover:file:bg-red-500 cursor-pointer">
+                    <button type="button" onclick="clearTutorialVideo()" class="px-2.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-red-400 text-xs shrink-0 cursor-pointer">মুছুন</button>
+                  </div>
+                </div>
+              </div>
+              <div id="admin-tutorial-status" class="text-xs text-emerald-400 font-mono"></div>
+            </div>
+
+            <!-- Security Firebase Auth Info -->
+            <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
+              <h4 class="font-bold text-white text-sm sm:text-base mb-2 text-amber-400">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i>Firebase Authentication নিরাপত্তা
+              </h4>
+              <p class="text-xs text-zinc-400 mb-3">আপনার অ্যাডমিন প্যানেল এখন Firebase Email/Password দিয়ে সুরক্ষিত। পাসওয়ার্ড পরিবর্তন করতে চাইলে নিচের বাটনে ক্লিক করে রিসেট ইমেইল পাঠান অথবা Firebase Console থেকে পরিবর্তন করুন।</p>
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="admin-logged-email" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-lg">লগইন করা নেই</span>
+                <button type="button" onclick="sendAdminPasswordReset()" class="px-4 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 text-xs font-semibold cursor-pointer">
+                  <i class="fa-solid fa-envelope mr-1"></i>পাসওয়ার্ড রিসেট ইমেইল পাঠান
+                </button>
               </div>
             </div>
 
@@ -2025,13 +2228,122 @@
             </div>
           </div>
         </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 8: ALL SITE TEXTS EDITOR                              -->
+        <!-- ========================================================= -->
+        <div id="tab-texts" class="admin-tab-content space-y-6 hidden">
+          <form onsubmit="saveAllSiteTexts(event)" class="space-y-5">
+            <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-4">
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base text-cyan-400 flex items-center gap-2">
+                  <i class="fa-solid fa-font"></i>
+                  <span>ওয়েবসাইটের সব জায়গার লেখা এডিট করুন</span>
+                </h4>
+                <p class="text-xs text-zinc-400 mt-1">এখান থেকে বাটন, সেকশন শিরোনাম, সার্চ বক্স, ফ্লোটিং বাটন এবং চেকআউটের যেকোনো লেখা পরিবর্তন করে সেভ করতে পারবেন।</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">সার্চ বক্স প্লেসহোল্ডার</label>
+                  <input type="text" id="txt-search-placeholder" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">উপরের "আমার ডাউনলোড" বাটন</label>
+                  <input type="text" id="txt-nav-downloads" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">উপরের "কার্ট" বাটন</label>
+                  <input type="text" id="txt-nav-cart" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">উপরের "সাবস্ক্রাইব" বাটন</label>
+                  <input type="text" id="txt-nav-subscribe" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">হিরো প্রধান বাটন (CTA ১)</label>
+                  <input type="text" id="txt-hero-cta1" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">হিরো দ্বিতীয় বাটন (CTA ২)</label>
+                  <input type="text" id="txt-hero-cta2" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">স্টোর উপরের ছোট লেখা</label>
+                  <input type="text" id="txt-store-eyebrow" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">স্টোর প্রধান শিরোনাম</label>
+                  <input type="text" id="txt-store-title" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1">স্টোর সাবটাইটেল</label>
+                  <input type="text" id="txt-store-subtitle" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">ক্যাটাগরি কার্ড বাটন</label>
+                  <input type="text" id="txt-cat-btn" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">ক্রেতা তালিকা বক্সের শিরোনাম</label>
+                  <input type="text" id="txt-buyers-title" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">FAQ সেকশন শিরোনাম</label>
+                  <input type="text" id="txt-faq-title" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">FAQ সেকশন সাবটাইটেল</label>
+                  <input type="text" id="txt-faq-subtitle" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">ভিডিও সেকশন উপরের লেখা</label>
+                  <input type="text" id="txt-videos-eyebrow" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">ভিডিও সেকশন শিরোনাম</label>
+                  <input type="text" id="txt-videos-title" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">"সব ভিডিও দেখুন" লিংক</label>
+                  <input type="text" id="txt-videos-all" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">ভাসমান WhatsApp বাটন</label>
+                  <input type="text" id="txt-wa-float" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">চেকআউট পপআপ শিরোনাম</label>
+                  <input type="text" id="txt-checkout-title" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">"Pay করেছি" বাটনের লেখা</label>
+                  <input type="text" id="txt-pay-done" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">"টিউটোরিয়াল দেখুন" বাটনের লেখা</label>
+                  <input type="text" id="txt-tutorial-btn" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-zinc-400 mb-1">ভেরিফিকেশন পেন্ডিং মেসেজ (লিংক আনলক হওয়ার আগে)</label>
+                  <input type="text" id="txt-pending-msg" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-3 rounded-xl rgb-glow-btn text-white font-bold text-sm shadow-lg cursor-pointer">
+                <i class="fa-solid fa-check mr-1.5"></i>সব লেখা সেভ করুন
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 
   <script id="site-cms-script">
     const DEFAULT_CMS_DATA = /*CMS_DATA_START*/{
-  "pin": "1596321",
   "settings": {
     "brandName": "Real RGBD",
     "ytLink": "https://www.youtube.com/channel/UCm1lu3zowyW672TclJbFKNw",
@@ -2265,6 +2577,16 @@
     let rtdb = null;
     let isFirebaseReady = false;
     let liveOrdersCache = loadLocalOrders();
+    const SMS_STORAGE_KEY = 'rgbd_sms_logs_v1';
+    function loadLocalSmsLogs() {
+      try {
+        const raw = localStorage.getItem(SMS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    let liveSmsCache = loadLocalSmsLogs();
 
     function loadLocalOrders() {
       try {
@@ -2329,26 +2651,62 @@
           console.error('Firebase cmsData sync error:', err);
         });
 
-        // ২. লাইভ অর্ডার সিঙ্ক (সব ব্রাউজার ও অ্যাডমিন প্যানেলে রিয়েল-টাইম আপডেট)
-        rtdb.ref('orders').on('value', (snapshot) => {
-          const rawOrders = snapshot.val();
-          if (rawOrders && typeof rawOrders === 'object') {
-            liveOrdersCache = Object.entries(rawOrders)
-              .map(([fbKey, val]) => ({ ...val, _fbKey: fbKey }))
-              .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        // ২. শুধু অ্যাডমিন লগইন থাকলেই লাইভ অর্ডার লিসেনার চালু হবে
+        let ordersRefListener = null;
+        let smsRefListener = null;
+        firebase.auth().onAuthStateChanged((user) => {
+          if (ordersRefListener) {
+            rtdb.ref('orders').off('value', ordersRefListener);
+            ordersRefListener = null;
+          }
+          if (smsRefListener) {
+            rtdb.ref('smsLogs').off('value', smsRefListener);
+            smsRefListener = null;
+          }
+          if (user) {
+            ordersRefListener = rtdb.ref('orders').on('value', (snapshot) => {
+              const rawOrders = snapshot.val();
+              if (rawOrders && typeof rawOrders === 'object') {
+                liveOrdersCache = Object.entries(rawOrders)
+                  .map(([fbKey, val]) => ({ ...val, _fbKey: fbKey }))
+                  .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+              } else {
+                liveOrdersCache = [];
+              }
+              runAutoTrxMatching(false);
+              updateOrdersIndicator();
+              const dashModal = document.getElementById('admin-dashboard-modal');
+              if (dashModal && !dashModal.classList.contains('hidden')) {
+                renderAdminOrdersList();
+      populateAdminTextsForm();
+                renderAdminVerificationTab();
+              }
+            }, (err) => {
+              console.warn('Admin orders read skipped or denied:', err.message);
+            });
+
+            smsRefListener = rtdb.ref('smsLogs').on('value', (snapshot) => {
+              const rawSms = snapshot.val();
+              if (rawSms && typeof rawSms === 'object') {
+                liveSmsCache = Object.entries(rawSms)
+                  .map(([fbKey, val]) => normalizeSmsRecord({ ...val, _fbKey: fbKey }))
+                  .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+              } else {
+                liveSmsCache = [];
+              }
+              runAutoTrxMatching(false);
+              const dashModal = document.getElementById('admin-dashboard-modal');
+              if (dashModal && !dashModal.classList.contains('hidden')) {
+                renderAdminOrdersList();
+                renderAdminVerificationTab();
+              }
+            }, (err) => {
+              console.warn('Admin smsLogs read skipped or denied:', err.message);
+            });
           } else {
-            liveOrdersCache = [];
+            liveOrdersCache = loadLocalOrders();
+            liveSmsCache = loadLocalSmsLogs();
           }
-          try {
-            localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrdersCache));
-          } catch (e) {}
-          updateOrdersIndicator();
-          const dashModal = document.getElementById('admin-dashboard-modal');
-          if (dashModal && !dashModal.classList.contains('hidden')) {
-            renderAdminOrdersList();
-          }
-        }, (err) => {
-          console.error('Firebase orders sync error:', err);
         });
       } catch (e) {
         console.error('Firebase initialization failed:', e);
@@ -2511,6 +2869,7 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
+          if (parsed && 'pin' in parsed) delete parsed.pin;
           return {
             ...JSON.parse(JSON.stringify(DEFAULT_CMS_DATA)),
             ...parsed,
@@ -2672,6 +3031,31 @@
 
       document.getElementById('footer-copyright').textContent = s.footerCopyright || '© ২০২৬ Real RGBD। সর্বস্বত্ব সংরক্ষিত।';
 
+      const t = s.texts || {};
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      if (t.searchPlaceholder) {
+        const dIn = document.getElementById('nav-search-input');
+        const mIn = document.getElementById('mobile-search-input');
+        if (dIn) dIn.placeholder = t.searchPlaceholder;
+        if (mIn) mIn.placeholder = t.searchPlaceholder;
+      }
+      setTxt('ui-nav-downloads-text', t.navDownloads);
+      setTxt('ui-nav-cart-text', t.navCart);
+      setTxt('ui-nav-subscribe-text', t.navSubscribe);
+      setTxt('ui-hero-cta1-text', t.heroCta1);
+      setTxt('ui-hero-cta2-text', t.heroCta2);
+      setTxt('ui-store-eyebrow', t.storeEyebrow);
+      setTxt('ui-buyers-widget-title', t.buyersTitle);
+      setTxt('ui-faq-title', t.faqTitle);
+      setTxt('ui-faq-subtitle', t.faqSubtitle);
+      setTxt('ui-videos-eyebrow', t.videosEyebrow);
+      setTxt('ui-videos-title', t.videosTitle);
+      setTxt('ui-videos-all-text', t.videosAll);
+      setTxt('ui-wa-float-text', t.waFloat);
+      setTxt('ui-checkout-title', t.checkoutTitle);
+      setTxt('ui-pay-done-btn-text', t.payDone);
+      setTxt('ui-tutorial-btn-text', t.tutorialBtn);
+
       renderRailCategories();
       populateProductCategoryDropdown();
       renderStorefront();
@@ -2695,6 +3079,42 @@
       }
     }
 
+    function createBuyerCardElement(b, animateSlideIn = false) {
+      const card = document.createElement('div');
+      card.className = 'bg-zinc-900/90 border border-zinc-800/80 rounded-xl px-2.5 py-2 flex items-center gap-2.5';
+      card.innerHTML = `
+        <div class="w-7 h-7 rounded-full rgb-glow-btn text-white font-bold text-xs flex items-center justify-center shrink-0">
+          ${escapeHtml((b.name || 'ক').charAt(0))}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold text-white truncate">
+            ${escapeHtml(b.name)} <span class="text-emerald-400 font-normal">কিনেছেন</span>
+          </div>
+          <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(b.product)} • ${escapeHtml(b.time || 'এইমাত্র')}</div>
+        </div>
+      `;
+      if (animateSlideIn) {
+        card.style.opacity = '0';
+        card.style.maxHeight = '0px';
+        card.style.paddingTop = '0px';
+        card.style.paddingBottom = '0px';
+        card.style.marginTop = '0px';
+        card.style.transform = 'translateY(-14px)';
+        card.style.overflow = 'hidden';
+        card.style.transition = 'opacity 0.45s ease, max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), padding 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            card.style.opacity = '1';
+            card.style.maxHeight = '76px';
+            card.style.paddingTop = '8px';
+            card.style.paddingBottom = '8px';
+            card.style.transform = 'translateY(0)';
+          });
+        });
+      }
+      return card;
+    }
+
     function renderLiveBuyersWidget() {
       const widget = document.getElementById('live-buyers-widget');
       const container = document.getElementById('live-buyers-list');
@@ -2707,28 +3127,39 @@
       }
       widget.classList.remove('hidden');
 
-      container.innerHTML = buyers.slice(0, 5).map(b => `
-        <div class="buyer-item-anim bg-zinc-900/90 border border-zinc-800/80 rounded-xl px-2.5 py-2 flex items-center gap-2.5">
-          <div class="w-7 h-7 rounded-full rgb-glow-btn text-white font-bold text-xs flex items-center justify-center shrink-0">
-            ${escapeHtml((b.name || 'ক').charAt(0))}
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="text-[11px] font-bold text-white truncate">
-              ${escapeHtml(b.name)} <span class="text-emerald-400 font-normal">কিনেছেন</span>
-            </div>
-            <div class="text-[10px] text-zinc-400 truncate">${escapeHtml(b.product)} • ${escapeHtml(b.time || 'এইমাত্র')}</div>
-          </div>
-        </div>
-      `).join('');
+      container.innerHTML = '';
+      buyers.slice(0, 5).forEach(b => {
+        container.appendChild(createBuyerCardElement(b, false));
+      });
     }
 
     function startLiveBuyersTickerAnimation() {
       if (buyersCycleInterval) clearInterval(buyersCycleInterval);
       buyersCycleInterval = setInterval(() => {
         if (!cmsData.recentBuyers || cmsData.recentBuyers.length <= 1 || buyersWidgetMinimized) return;
+        const container = document.getElementById('live-buyers-list');
+        if (!container) return;
+
         const last = cmsData.recentBuyers.pop();
         cmsData.recentBuyers.unshift(last);
-        renderLiveBuyersWidget();
+
+        // Smoothly prepend new top card so existing cards glide down without refreshing
+        const newTopCard = createBuyerCardElement(last, true);
+        container.insertBefore(newTopCard, container.firstElementChild);
+
+        // Remove bottom overflow item smoothly
+        if (container.children.length > 5 && container.lastElementChild) {
+          const bottomCard = container.lastElementChild;
+          bottomCard.style.transition = 'opacity 0.35s ease, max-height 0.35s ease, padding 0.35s ease';
+          bottomCard.style.opacity = '0';
+          bottomCard.style.maxHeight = '0px';
+          bottomCard.style.paddingTop = '0px';
+          bottomCard.style.paddingBottom = '0px';
+          bottomCard.style.overflow = 'hidden';
+          setTimeout(() => {
+            if (bottomCard.parentNode === container) bottomCard.remove();
+          }, 360);
+        }
       }, 6500);
     }
 
@@ -2912,8 +3343,13 @@
 
       // DEFAULT VIEW: RENDER CATEGORIES AS PRODUCT-STYLE CARDS
       breadcrumbBar.classList.add('hidden');
-      sectionTitle.textContent = 'ডিজিটাল স্টোর ও ক্যাটাগরি';
-      sectionSubtitle.innerHTML = 'পছন্দের ক্যাটাগরিতে ক্লিক করে ভেতরের সব প্রোডাক্ট দেখুন এবং সরাসরি <strong>Buy Now</strong> অথবা <strong>Cart</strong> বাটনে ক্লিক করে কিনুন।';
+      const stTexts = (cmsData.settings && cmsData.settings.texts) || {};
+      sectionTitle.textContent = stTexts.storeTitle || 'ডিজিটাল স্টোর ও ক্যাটাগরি';
+      if (stTexts.storeSubtitle) {
+        sectionSubtitle.textContent = stTexts.storeSubtitle;
+      } else {
+        sectionSubtitle.innerHTML = 'পছন্দের ক্যাটাগরিতে ক্লিক করে ভেতরের সব প্রোডাক্ট দেখুন এবং সরাসরি <strong>Buy Now</strong> অথবা <strong>Cart</strong> বাটনে ক্লিক করে কিনুন।';
+      }
 
       const categories = cmsData.categories || [];
       if (categories.length === 0) {
@@ -2958,7 +3394,7 @@
             <div class="pt-2 border-t border-zinc-800/70">
               <button type="button"
                       class="w-full py-2.5 px-3 rounded-lg sm:rounded-xl rgb-glow-btn text-white font-bold text-xs sm:text-sm shadow-md group-hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <span>প্রোডাক্ট দেখুন</span>
+                <span>${escapeHtml(stTexts.catBtn || "প্রোডাক্ট দেখুন")}</span>
                 <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
               </button>
             </div>
@@ -3267,9 +3703,100 @@
       refreshCheckoutTotalsDisplay();
     }
 
+    let selectedVerificationType = 'trx';
+    function revealPaymentVerifyForm() {
+      const form = document.getElementById('checkout-verify-form');
+      const bar = document.getElementById('pay-action-bar');
+      if (form) form.classList.remove('hidden');
+      if (bar) bar.classList.add('hidden');
+      selectVerificationType('trx');
+      setTimeout(() => {
+        const nameEl = document.getElementById('cust-name');
+        if (nameEl) nameEl.focus();
+      }, 80);
+    }
+
+    function selectVerificationType(vType) {
+      selectedVerificationType = vType;
+      const trxBtn = document.getElementById('vtype-trx-btn');
+      const last4Btn = document.getElementById('vtype-last4-btn');
+      const lbl = document.getElementById('cust-trx-label');
+      const inp = document.getElementById('cust-trx');
+      const note = document.getElementById('cust-last4-note');
+      if (!trxBtn || !last4Btn || !lbl || !inp) return;
+
+      const inactiveCls = 'py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer';
+      const activeTrxCls = 'py-2 px-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer';
+      const activeLast4Cls = 'py-2 px-2.5 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer';
+
+      if (vType === 'last4') {
+        trxBtn.className = inactiveCls;
+        last4Btn.className = activeLast4Cls;
+        lbl.textContent = 'যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ ৪ ডিজিট *';
+        inp.placeholder = 'যেমন: 4476';
+        inp.maxLength = 4;
+        inp.value = '';
+        if (note) note.classList.remove('hidden');
+      } else {
+        trxBtn.className = activeTrxCls;
+        last4Btn.className = inactiveCls;
+        lbl.textContent = 'Transaction ID (TrxID / PayPal ID) *';
+        inp.placeholder = 'যেমন: BGH78K92PL';
+        inp.maxLength = 30;
+        inp.value = '';
+        if (note) note.classList.add('hidden');
+      }
+    }
+
+    function openTutorialModal() {
+      const container = document.getElementById('tutorial-player-container');
+      const modal = document.getElementById('tutorial-modal');
+      if (!container || !modal) return;
+      const vidData = cmsData.settings.tutorialVideoData || '';
+      const vidUrl = (cmsData.settings.tutorialVideoUrl || '').trim();
+
+      if (vidData) {
+        container.innerHTML = `<video src="${vidData}" controls autoplay class="w-full rounded-xl max-h-[65vh] bg-black"></video>`;
+      } else if (vidUrl) {
+        const ytId = extractYouTubeID(vidUrl);
+        if (ytId) {
+          container.innerHTML = `<div class="aspect-video w-full rounded-xl overflow-hidden bg-black"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+        } else {
+          container.innerHTML = `
+            <div class="text-center py-6 space-y-4">
+              <p class="text-xs sm:text-sm text-zinc-300">টিউটোরিয়াল ভিডিওটি দেখতে নিচের বাটনে ক্লিক করুন:</p>
+              <a href="${escapeHtml(vidUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl rgb-glow-btn text-white font-bold text-sm">
+                <i class="fa-solid fa-up-right-from-square"></i>
+                <span>টিউটোরিয়াল ভিডিও খুলুন</span>
+              </a>
+            </div>`;
+        }
+      } else {
+        container.innerHTML = `<div class="text-center py-8 text-xs sm:text-sm text-zinc-400">অ্যাডমিন প্যানেল থেকে এখনো কোনো টিউটোরিয়াল ভিডিও বা লিংক যোগ করা হয়নি।</div>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTutorialModal() {
+      const modal = document.getElementById('tutorial-modal');
+      const container = document.getElementById('tutorial-player-container');
+      if (container) container.innerHTML = '';
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
     function openCheckoutModalWithItems(items, fromCart) {
       checkoutItemsList = items.map(i => ({ ...i, fromCart }));
       activeAppliedCoupon = null;
+      const vForm = document.getElementById('checkout-verify-form');
+      const pBar = document.getElementById('pay-action-bar');
+      if (vForm) vForm.classList.add('hidden');
+      if (pBar) pBar.classList.remove('hidden');
+      selectVerificationType('trx');
 
       // Reset duplicate alert & form fields cleanly so every Buy Now click works reliably
       const dupBox = document.getElementById('duplicate-order-alert');
@@ -3389,12 +3916,14 @@
       const name = document.getElementById('cust-name').value.trim();
       const contact = document.getElementById('cust-contact').value.trim();
       const trx = document.getElementById('cust-trx').value.trim().toUpperCase();
+      if (selectedVerificationType === 'last4' && !/^\d{4}$/.test(trx)) {
+        showToast('দয়া করে পেমেন্ট করা নম্বরের সঠিক শেষ ৪টি সংখ্যা (যেমন: 4476) দিন!');
+        return;
+      }
       const normContact = normalizePhoneOrContact(contact);
 
       // DUPLICATE PURCHASE CHECK: Same number + same product -> Alert user!
-      let existingOrders = Array.isArray(liveOrdersCache) && liveOrdersCache.length > 0
-        ? liveOrdersCache
-        : loadLocalOrders();
+      let existingOrders = loadLocalOrders();
 
       let duplicateItemTitle = null;
       for (const reqItem of checkoutItemsList) {
@@ -3429,11 +3958,12 @@
       const combinedTitles = checkoutItemsList.map(i => i.title).join(', ');
 
       let usedCouponCode = '';
+      let usedCouponIdx = -1;
       if (activeAppliedCoupon) {
-        const idx = (cmsData.coupons || []).findIndex(c => c.id === activeAppliedCoupon.id);
-        if (idx !== -1) {
-          cmsData.coupons[idx].usedCount = (cmsData.coupons[idx].usedCount || 0) + 1;
-          usedCouponCode = cmsData.coupons[idx].code;
+        usedCouponIdx = (cmsData.coupons || []).findIndex(c => c.id === activeAppliedCoupon.id);
+        if (usedCouponIdx !== -1) {
+          cmsData.coupons[usedCouponIdx].usedCount = (cmsData.coupons[usedCouponIdx].usedCount || 0) + 1;
+          usedCouponCode = cmsData.coupons[usedCouponIdx].code;
         }
       }
 
@@ -3445,9 +3975,19 @@
         product: checkoutItemsList[0].title,
         time: 'এইমাত্র'
       });
-      persistCMSData();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData));
+      } catch (e) {}
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('cmsData/recentBuyers').set(cmsData.recentBuyers).catch(() => {});
+        if (usedCouponIdx !== -1) {
+          rtdb.ref(`cmsData/coupons/${usedCouponIdx}/usedCount`).set(cmsData.coupons[usedCouponIdx].usedCount).catch(() => {});
+        }
+      }
+      renderEntireSite();
 
       // Private Order Log (Admin Panel + Firebase RTDB): stores customerName + phone/contact number
+      const cleanTrx = String(trx || '').trim().toUpperCase();
       const newOrderObj = {
         orderId,
         timestamp: Date.now(),
@@ -3463,13 +4003,20 @@
           uploadedFileData: i.uploadedFileData || ''
         })),
         price: formattedTotal,
+        numericPrice: getCheckoutFinalNumeric(),
         coupon: usedCouponCode,
         method: selectedPaymentMethod.toUpperCase(),
-        trx
+        trx: cleanTrx,
+        verificationType: selectedVerificationType,
+        last4ExpiresAt: selectedVerificationType === 'last4' ? (Date.now() + 4 * 60 * 60 * 1000) : 0,
+        status: 'Pending'
       };
       try {
-        liveOrdersCache = [newOrderObj, ...existingOrders];
-        localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrdersCache));
+        const updatedLocalOrders = [newOrderObj, ...existingOrders];
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(updatedLocalOrders));
+        if (!firebase.auth || !firebase.auth().currentUser) {
+          liveOrdersCache = updatedLocalOrders;
+        }
       } catch (e) {}
       if (isFirebaseReady && rtdb) {
         rtdb.ref('orders').push(newOrderObj).catch((err) => {
@@ -3490,37 +4037,8 @@
       document.getElementById('receipt-product').textContent = combinedTitles;
       document.getElementById('receipt-trx').textContent = `${selectedPaymentMethod.toUpperCase()} (${trx})`;
 
-      const dlContainer = document.getElementById('instant-downloads-container');
-      const statusText = document.getElementById('delivery-status-text');
-      if (cmsData.settings.deliveryMode === 'whatsapp_only') {
-        dlContainer.classList.add('hidden');
-        statusText.innerHTML = `ধন্যবাদ <span class="text-white font-semibold">${escapeHtml(name)}</span>! নিচের হোয়াটসঅ্যাপ বাটনে ক্লিক করে আপনার পেমেন্ট রিসিটটি পাঠিয়ে দিন, আমরা সাথে সাথেই বইয়ের লিংক পাঠিয়ে দেব।`;
-      } else {
-        dlContainer.classList.remove('hidden');
-        statusText.innerHTML = `ধন্যবাদ <span class="text-white font-semibold">${escapeHtml(name)}</span>! নিচের বাটনগুলো থেকে সরাসরি আপনার বই/ফাইল ডাউনলোড করুন।`;
-        dlContainer.innerHTML = checkoutItemsList.map(item => {
-          let buttonsHtml = '';
-          if (item.uploadedFileData) {
-            buttonsHtml += `
-              <a href="${item.uploadedFileData}" download="${escapeHtml(item.uploadedFileName || 'digital-product')}"
-                 class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
-                <i class="fa-solid fa-file-arrow-down"></i>
-                <span class="truncate">সরাসরি ফাইল ডাউনলোড (${escapeHtml(item.uploadedFileName || item.title)})</span>
-              </a>
-            `;
-          }
-          if (item.driveLink && item.driveLink !== '#') {
-            buttonsHtml += `
-              <a href="${escapeHtml(item.driveLink)}" target="_blank" rel="noopener noreferrer"
-                 class="w-full py-2.5 px-4 rounded-xl rgb-glow-btn text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
-                <i class="fa-brands fa-google-drive"></i>
-                <span class="truncate">Google Drive লিংক: ${escapeHtml(item.title)}</span>
-              </a>
-            `;
-          }
-          return buttonsHtml;
-        }).join('');
-      }
+      renderReceiptDeliveryState(newOrderObj);
+      watchCustomerOrderStatus(newOrderObj.orderId);
 
       const waNumber = cmsData.settings.whatsapp.replace(/[^0-9]/g, '');
       const waMsg = encodeURIComponent(
@@ -3536,7 +4054,7 @@
     // My Orders Modal
     function updateOrdersIndicator() {
       try {
-        const orders = (Array.isArray(liveOrdersCache) && liveOrdersCache.length > 0) ? liveOrdersCache : loadLocalOrders();
+        const orders = loadLocalOrders();
         const dot = document.getElementById('rail-orders-dot');
         if (dot) {
           if (orders.length > 0) dot.classList.remove('hidden');
@@ -3545,10 +4063,100 @@
       } catch (e) {}
     }
 
+    function cleanOrderKey(orderId) {
+      return String(orderId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+    }
+
+    function buildDownloadButtonsHtml(items) {
+      return (items || []).map(item => {
+        let buttonsHtml = '';
+        if (item.uploadedFileData) {
+          buttonsHtml += `
+            <a href="${item.uploadedFileData}" download="${escapeHtml(item.uploadedFileName || 'digital-product')}"
+               class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span class="truncate">সরাসরি ফাইল ডাউনলোড (${escapeHtml(item.uploadedFileName || item.title)})</span>
+            </a>
+          `;
+        }
+        if (item.driveLink && item.driveLink !== '#') {
+          buttonsHtml += `
+            <a href="${escapeHtml(item.driveLink)}" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl rgb-glow-btn text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+              <i class="fa-brands fa-google-drive"></i>
+              <span class="truncate">Google Drive লিংক: ${escapeHtml(item.title)}</span>
+            </a>
+          `;
+        }
+        return buttonsHtml;
+      }).join('');
+    }
+
+    function renderReceiptDeliveryState(orderObj) {
+      const dlContainer = document.getElementById('instant-downloads-container');
+      const statusText = document.getElementById('delivery-status-text');
+      if (!dlContainer || !statusText || !orderObj) return;
+      const t = (cmsData.settings && cmsData.settings.texts) || {};
+      const status = orderObj.status || 'Pending';
+
+      if (cmsData.settings.deliveryMode === 'whatsapp_only') {
+        dlContainer.classList.add('hidden');
+        statusText.innerHTML = `ধন্যবাদ <span class="text-white font-semibold">${escapeHtml(orderObj.customerName)}</span>! নিচের হোয়াটসঅ্যাপ বাটনে ক্লিক করে আপনার পেমেন্ট রিসিটটি পাঠিয়ে দিন।`;
+      } else if (status === 'Approved') {
+        dlContainer.classList.remove('hidden');
+        statusText.innerHTML = `অভিনন্দন <span class="text-white font-semibold">${escapeHtml(orderObj.customerName)}</span>! আপনার পেমেন্ট ভেরিফাই হয়েছে—নিচ থেকে সরাসরি ডাউনলোড করুন।`;
+        dlContainer.innerHTML = buildDownloadButtonsHtml(orderObj.items);
+      } else if (status === 'Rejected') {
+        dlContainer.classList.remove('hidden');
+        statusText.innerHTML = `<span class="text-red-400 font-semibold">দুঃখিত! আপনার দেওয়া পেমেন্ট তথ্য মেলেনি।</span>`;
+        dlContainer.innerHTML = `<div class="bg-red-950/50 border border-red-500/40 rounded-xl p-3 text-xs text-red-200">দয়া করে সঠিক TrxID দিয়ে আবার চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।</div>`;
+      } else {
+        dlContainer.classList.remove('hidden');
+        const pendingMsg = t.pendingMsg || 'আপনার পেমেন্ট যাচাই করা হচ্ছে। TrxID / শেষ ৪ ডিজিট ম্যাচ হওয়া মাত্রই ডাউনলোড লিংক এখানে চালু হয়ে যাবে।';
+        statusText.innerHTML = `ধন্যবাদ <span class="text-white font-semibold">${escapeHtml(orderObj.customerName)}</span>! আপনার অর্ডার জমা হয়েছে।`;
+        dlContainer.innerHTML = `
+          <div class="bg-amber-950/40 border border-amber-500/40 rounded-xl p-3.5 text-xs text-amber-200 space-y-2">
+            <div class="flex items-center justify-center gap-2 font-bold text-amber-300">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <span>পেমেন্ট ভেরিফিকেশন অপেক্ষমাণ (Pending)</span>
+            </div>
+            <p class="leading-relaxed">${escapeHtml(pendingMsg)}</p>
+          </div>`;
+      }
+    }
+
+    const activeStatusWatchers = {};
+    function watchCustomerOrderStatus(orderId) {
+      if (!isFirebaseReady || !rtdb || !orderId) return;
+      const key = cleanOrderKey(orderId);
+      if (!key || activeStatusWatchers[key]) return;
+      activeStatusWatchers[key] = rtdb.ref(`orderStatus/${key}`).on('value', (snap) => {
+        const data = snap.val();
+        if (!data || !data.status) return;
+        const localOrders = loadLocalOrders();
+        const idx = localOrders.findIndex(o => o.orderId === orderId);
+        if (idx !== -1 && localOrders[idx].status !== data.status) {
+          localOrders[idx].status = data.status;
+          try { localStorage.setItem(ORDERS_KEY, JSON.stringify(localOrders)); } catch (e) {}
+          const recIdEl = document.getElementById('receipt-id');
+          if (recIdEl && recIdEl.textContent === orderId) {
+            renderReceiptDeliveryState(localOrders[idx]);
+          }
+          const myModal = document.getElementById('my-orders-modal');
+          if (myModal && !myModal.classList.contains('hidden')) {
+            openMyOrdersModal();
+          }
+          if (data.status === 'Approved') {
+            showToast(`অর্ডার ${orderId} ভেরিফাই হয়েছে! ডাউনলোড লিংক আনলক হয়েছে।`);
+          }
+        }
+      });
+    }
+
     function openMyOrdersModal() {
       toggleMobileRail(false);
       const container = document.getElementById('my-orders-list');
-      const orders = (Array.isArray(liveOrdersCache) && liveOrdersCache.length > 0) ? liveOrdersCache : loadLocalOrders();
+      const orders = loadLocalOrders();
 
       if (orders.length === 0) {
         container.innerHTML = `
@@ -3558,30 +4166,20 @@
           </div>
         `;
       } else {
+        orders.forEach(o => {
+          if ((o.status || 'Pending') === 'Pending') watchCustomerOrderStatus(o.orderId);
+        });
         container.innerHTML = orders.map(o => {
+          const status = o.status || 'Pending';
           const items = o.items || [{ title: o.productTitle, driveLink: '#' }];
-          const linksHtml = items.map(it => {
-            let btns = '';
-            if (it.uploadedFileData) {
-              btns += `
-                <a href="${it.uploadedFileData}" download="${escapeHtml(it.uploadedFileName || 'product')}"
-                   class="mt-2 w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-bold flex items-center justify-center gap-1.5">
-                  <i class="fa-solid fa-file-arrow-down"></i>
-                  <span class="truncate">সরাসরি ডাউনলোড: ${escapeHtml(it.uploadedFileName || it.title)}</span>
-                </a>
-              `;
-            }
-            if (it.driveLink && it.driveLink !== '#') {
-              btns += `
-                <a href="${escapeHtml(it.driveLink)}" target="_blank" rel="noopener noreferrer"
-                   class="mt-2 w-full py-2 px-3 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5">
-                  <i class="fa-brands fa-google-drive"></i>
-                  <span class="truncate">Google Drive: ${escapeHtml(it.title)}</span>
-                </a>
-              `;
-            }
-            return btns;
-          }).join('');
+          let deliveryBlock = '';
+          if (status === 'Approved' && cmsData.settings.deliveryMode !== 'whatsapp_only') {
+            deliveryBlock = `<div class="mt-2.5 space-y-2">${buildDownloadButtonsHtml(items)}</div>`;
+          } else if (status === 'Rejected') {
+            deliveryBlock = `<div class="mt-2 px-3 py-2 rounded-lg bg-red-950/50 border border-red-500/30 text-red-300 text-xs">❌ পেমেন্ট ভেরিফাই হয়নি (Rejected)</div>`;
+          } else if (cmsData.settings.deliveryMode !== 'whatsapp_only') {
+            deliveryBlock = `<div class="mt-2 px-3 py-2 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2"><i class="fa-solid fa-clock"></i><span>পেমেন্ট যাচাইয়ের অপেক্ষায় — ম্যাচ হলেই ডাউনলোড লিংক আসবে</span></div>`;
+          }
 
           return `
             <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
@@ -3590,8 +4188,8 @@
                 <span>${escapeHtml(o.date)}</span>
               </div>
               <div class="text-sm font-bold text-white">${escapeHtml(o.productTitle)}</div>
-              <div class="text-xs text-zinc-400 mt-0.5">TrxID: <span class="font-mono text-zinc-200">${escapeHtml(o.trx)}</span> • মূল্য: ৳${escapeHtml(o.price)}</div>
-              ${cmsData.settings.deliveryMode !== 'whatsapp_only' ? linksHtml : ''}
+              <div class="text-xs text-zinc-400 mt-0.5">TrxID/তথ্য: <span class="font-mono text-zinc-200">${escapeHtml(o.trx)}</span> • মূল্য: ৳${escapeHtml(o.price)}</div>
+              ${deliveryBlock}
             </div>
           `;
         }).join('');
@@ -3617,12 +4215,16 @@
     });
 
     function openAdminAuth() {
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-pin-error').classList.add('hidden');
+      if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+        openAdminDashboard();
+        return;
+      }
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-auth-error').classList.add('hidden');
       const modal = document.getElementById('admin-auth-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+      setTimeout(() => document.getElementById('admin-email-input').focus(), 100);
     }
 
     function closeAdminAuth() {
@@ -3631,14 +4233,53 @@
       modal.classList.remove('flex');
     }
 
-    function verifyAdminPin(event) {
+    async function verifyAdminLogin(event) {
       event.preventDefault();
-      const entered = document.getElementById('admin-pin-input').value.trim();
-      if (entered === cmsData.pin) {
+      const email = document.getElementById('admin-email-input').value.trim();
+      const password = document.getElementById('admin-password-input').value;
+      const errEl = document.getElementById('admin-auth-error');
+      const btn = document.getElementById('admin-auth-submit-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'যাচাই হচ্ছে...';
+
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, password);
         closeAdminAuth();
         openAdminDashboard();
-      } else {
-        document.getElementById('admin-pin-error').classList.remove('hidden');
+        showToast('অ্যাডমিন হিসেবে লগইন সফল হয়েছে!');
+      } catch (err) {
+        console.error('Admin login error:', err);
+        errEl.textContent = 'ভুল ইমেইল বা পাসওয়ার্ড দিয়েছেন! (Firebase Auth চেক করুন)';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'লগইন করুন';
+      }
+    }
+
+    async function adminLogout() {
+      try {
+        await firebase.auth().signOut();
+        closeAdminDashboard();
+        showToast('অ্যাডমিন প্যানেল থেকে লগআউট হয়েছে।');
+      } catch (err) {
+        console.error('Logout error:', err);
+      }
+    }
+
+    async function sendAdminPasswordReset() {
+      const user = typeof firebase !== 'undefined' && firebase.auth ? firebase.auth().currentUser : null;
+      if (!user || !user.email) {
+        showToast('দয়া করে আগে লগইন করুন।');
+        return;
+      }
+      try {
+        await firebase.auth().sendPasswordResetEmail(user.email);
+        showToast(`পাসওয়ার্ড রিসেট লিংক ${user.email}-এ পাঠানো হয়েছে!`);
+      } catch (err) {
+        showToast('রিসেট ইমেইল পাঠাতে সমস্যা হয়েছে।');
       }
     }
 
@@ -4202,7 +4843,17 @@
       document.getElementById('set-stat3-lbl').value = s.stat3Lbl || 'ডিজিটাল ডেলিভারি';
 
       document.getElementById('set-footer-copy').value = s.footerCopyright || '';
-      document.getElementById('set-admin-pin').value = cmsData.pin;
+      const tutUrlEl = document.getElementById('set-tutorial-url');
+      if (tutUrlEl) tutUrlEl.value = s.tutorialVideoUrl || '';
+      const tutStat = document.getElementById('admin-tutorial-status');
+      if (tutStat) {
+        tutStat.textContent = s.tutorialVideoData
+          ? `আপলোড করা ভিডিও সংযুক্ত আছে (${s.tutorialVideoName || 'video'})`
+          : (s.tutorialVideoUrl ? `লিংক সংযুক্ত: ${s.tutorialVideoUrl}` : 'কোনো টিউটোরিয়াল সেট করা নেই');
+      }
+      const curUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+      const emailBadge = document.getElementById('admin-logged-email');
+      if (emailBadge) emailBadge.textContent = curUser ? curUser.email : 'লগইন করা নেই';
     }
 
     function saveAndSyncYouTubeLink() {
@@ -4212,6 +4863,101 @@
       document.getElementById('set-yt-link').value = link;
       persistCMSData();
       syncYouTubeChannelRealtime(true);
+    }
+
+    function handleTutorialVideoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('ভিডিও ৪ MB-এর বেশি! দয়া করে ছোট ভিডিও দিন অথবা YouTube/Drive লিংক ব্যবহার করুন।');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        cmsData.settings.tutorialVideoData = e.target.result;
+        cmsData.settings.tutorialVideoName = file.name;
+        const stat = document.getElementById('admin-tutorial-status');
+        if (stat) stat.textContent = `আপলোড করা ভিডিও সংযুক্ত: ${file.name}`;
+        persistCMSData();
+        showToast('টিউটোরিয়াল ভিডিও সেভ হয়েছে!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearTutorialVideo() {
+      cmsData.settings.tutorialVideoData = '';
+      cmsData.settings.tutorialVideoName = '';
+      cmsData.settings.tutorialVideoUrl = '';
+      const fEl = document.getElementById('set-tutorial-file');
+      const uEl = document.getElementById('set-tutorial-url');
+      const sEl = document.getElementById('admin-tutorial-status');
+      if (fEl) fEl.value = '';
+      if (uEl) uEl.value = '';
+      if (sEl) sEl.textContent = 'কোনো টিউটোরিয়াল সেট করা নেই';
+      persistCMSData();
+      showToast('টিউটোরিয়াল ভিডিও মুছে ফেলা হয়েছে।');
+    }
+
+    function populateAdminTextsForm() {
+      const t = (cmsData.settings && cmsData.settings.texts) || {};
+      const map = {
+        'txt-search-placeholder': t.searchPlaceholder || 'গল্পের বই বা প্যাক খুঁজুন...',
+        'txt-nav-downloads': t.navDownloads || 'আমার ডাউনলোড',
+        'txt-nav-cart': t.navCart || 'কার্ট',
+        'txt-nav-subscribe': t.navSubscribe || 'সাবস্ক্রাইব',
+        'txt-hero-cta1': t.heroCta1 || 'ডিজিটাল স্টোর দেখুন',
+        'txt-hero-cta2': t.heroCta2 || 'ইউটিউব চ্যানেল ভিজিট করুন',
+        'txt-store-eyebrow': t.storeEyebrow || 'Real RGBD এক্সক্লুসিভ স্টোর প্যানেল',
+        'txt-store-title': t.storeTitle || 'ডিজিটাল স্টোর ও ক্যাটাগরি',
+        'txt-store-subtitle': t.storeSubtitle || 'পছন্দের ক্যাটাগরিতে ক্লিক করে ভেতরের সব প্রোডাক্ট দেখুন এবং সরাসরি Buy Now অথবা Cart বাটনে ক্লিক করে কিনুন।',
+        'txt-cat-btn': t.catBtn || 'প্রোডাক্ট দেখুন',
+        'txt-buyers-title': t.buyersTitle || 'সাম্প্রতিক ক্রেতাদের তালিকা',
+        'txt-faq-title': t.faqTitle || 'সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)',
+        'txt-faq-subtitle': t.faqSubtitle || 'কেনার আগে আপনার সাধারণ প্রশ্নগুলোর উত্তর জেনে নিন',
+        'txt-videos-eyebrow': t.videosEyebrow || 'Real RGBD লাইভ ইউটিউব ফিড',
+        'txt-videos-title': t.videosTitle || 'আমাদের ভাইরাল ও সর্বশেষ গল্পসমূহ',
+        'txt-videos-all': t.videosAll || 'সব ভিডিও দেখুন',
+        'txt-wa-float': t.waFloat || 'মেসেজ করুন',
+        'txt-checkout-title': t.checkoutTitle || 'নিরাপদ ডিজিটাল চেকআউট',
+        'txt-pay-done': t.payDone || 'Pay করেছি',
+        'txt-tutorial-btn': t.tutorialBtn || 'টিউটোরিয়াল দেখুন',
+        'txt-pending-msg': t.pendingMsg || 'আপনার পেমেন্ট যাচাই করা হচ্ছে। TrxID / শেষ ৪ ডিজিট ম্যাচ হওয়া মাত্রই ডাউনলোড লিংক এখানে চালু হয়ে যাবে।'
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+
+    function saveAllSiteTexts(event) {
+      event.preventDefault();
+      const g = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      cmsData.settings.texts = {
+        searchPlaceholder: g('txt-search-placeholder'),
+        navDownloads: g('txt-nav-downloads'),
+        navCart: g('txt-nav-cart'),
+        navSubscribe: g('txt-nav-subscribe'),
+        heroCta1: g('txt-hero-cta1'),
+        heroCta2: g('txt-hero-cta2'),
+        storeEyebrow: g('txt-store-eyebrow'),
+        storeTitle: g('txt-store-title'),
+        storeSubtitle: g('txt-store-subtitle'),
+        catBtn: g('txt-cat-btn'),
+        buyersTitle: g('txt-buyers-title'),
+        faqTitle: g('txt-faq-title'),
+        faqSubtitle: g('txt-faq-subtitle'),
+        videosEyebrow: g('txt-videos-eyebrow'),
+        videosTitle: g('txt-videos-title'),
+        videosAll: g('txt-videos-all'),
+        waFloat: g('txt-wa-float'),
+        checkoutTitle: g('txt-checkout-title'),
+        payDone: g('txt-pay-done'),
+        tutorialBtn: g('txt-tutorial-btn'),
+        pendingMsg: g('txt-pending-msg')
+      };
+      persistCMSData();
+      showToast('ওয়েবসাইটের সব লেখা সফলভাবে সেভ হয়েছে!');
     }
 
     function saveSiteSettings(event) {
@@ -4233,11 +4979,10 @@
       cmsData.settings.stat2Lbl = document.getElementById('set-stat2-lbl').value.trim();
       cmsData.settings.stat3Val = document.getElementById('set-stat3-val').value.trim();
       cmsData.settings.stat3Lbl = document.getElementById('set-stat3-lbl').value.trim();
+      const tutUrlInp = document.getElementById('set-tutorial-url');
+      if (tutUrlInp) cmsData.settings.tutorialVideoUrl = tutUrlInp.value.trim();
 
-      const newPin = document.getElementById('set-admin-pin').value.trim();
-      if (newPin.length >= 4) {
-        cmsData.pin = newPin;
-      }
+
 
       persistCMSData();
       syncYouTubeChannelRealtime(false);
@@ -4327,8 +5072,310 @@
       });
     }
 
+    function parseMobileBankingSMS(rawText) {
+      const text = String(rawText || '').trim();
+      let provider = 'MOBILE';
+      if (/bkash|বিকাশ/i.test(text)) provider = 'BKASH';
+      else if (/nagad|নগদ/i.test(text)) provider = 'NAGAD';
+      else if (/rocket|রকেট|dbbl/i.test(text)) provider = 'ROCKET';
+
+      const trxMatch = text.match(/(?:TrxID|TxnID|TxnId|Transaction\s*ID|Trans\s*ID|Trx\s*ID|TRX)[:\s#-]*([A-Z0-9]{6,20})/i);
+      const trxId = trxMatch ? trxMatch[1].toUpperCase() : '';
+
+      const amtMatch = text.match(/(?:received\s+Tk|Amount[:\s]*Tk|Tk|BDT|৳)\s*([\d,]+(?:\.\d{1,2})?)/i);
+      const amount = amtMatch ? parseFloat(amtMatch[1].replace(/,/g, '')) : 0;
+
+      const phoneMatch = text.match(/(?:from|Sender)[:\s]*(01[3-9]\d{8})/i);
+      const senderPhone = phoneMatch ? phoneMatch[1] : '';
+
+      return { provider, trxId, amount: isNaN(amount) ? 0 : amount, senderPhone };
+    }
+
+    function normalizeSmsRecord(sms) {
+      const rawText = sms.rawText || sms.message || sms.body || sms.text || '';
+      const parsed = parseMobileBankingSMS(rawText);
+      return {
+        ...sms,
+        rawText,
+        provider: sms.provider || parsed.provider,
+        trxId: (sms.trxId || parsed.trxId || '').toUpperCase(),
+        amount: typeof sms.amount === 'number' && sms.amount > 0 ? sms.amount : parsed.amount,
+        senderPhone: sms.senderPhone || parsed.senderPhone || sms.sender || '',
+        timestamp: sms.timestamp || Date.now(),
+        date: sms.date || new Date(sms.timestamp || Date.now()).toLocaleString('bn-BD')
+      };
+    }
+
+    function getOrderNumericPrice(o) {
+      if (typeof o.numericPrice === 'number' && !isNaN(o.numericPrice)) return o.numericPrice;
+      const cleaned = String(o.price || '0').replace(/[^\d.]/g, '');
+      return parseFloat(cleaned) || 0;
+    }
+
+    function evaluateOrderMatch(order) {
+      const trx = String(order.trx || '').trim().toUpperCase();
+      const orderAmt = getOrderNumericPrice(order);
+      const isLast4 = order.verificationType === 'last4' || /^\d{4}$/.test(trx);
+
+      if (!trx) return { state: 'unmatched', label: 'TrxID নেই', sms: null };
+
+      if (isLast4) {
+        const expiresAt = order.last4ExpiresAt || ((order.timestamp || 0) + 4 * 60 * 60 * 1000);
+        if (Date.now() > expiresAt && (order.status || 'Pending') === 'Pending') {
+          return { state: 'expired_last4', label: '৪ ঘণ্টা মেয়াদ শেষ — শুধু TrxID দিন', sms: null };
+        }
+        const matchedSms = liveSmsCache.find(s =>
+          s.senderPhone &&
+          s.senderPhone.endsWith(trx) &&
+          Math.abs((s.timestamp || 0) - (order.timestamp || 0)) <= 4 * 60 * 60 * 1000 &&
+          (!s.usedForOrderId || s.usedForOrderId === order.orderId)
+        );
+        if (!matchedSms) {
+          return { state: 'unmatched', label: 'শেষ ৪ ডিজিট SMS পাওয়া যায়নি', sms: null };
+        }
+        if (matchedSms.amount + 0.01 < orderAmt) {
+          return { state: 'amount_mismatch', label: `টাকা কম! (SMS: ৳${matchedSms.amount}, অর্ডার: ৳${orderAmt})`, sms: matchedSms };
+        }
+        return { state: 'matched', label: `শেষ ৪ ডিজিট ম্যাচড (৳${matchedSms.amount})`, sms: matchedSms };
+      }
+
+      const duplicateApproved = liveOrdersCache.find(other =>
+        other.orderId !== order.orderId &&
+        other.status === 'Approved' &&
+        String(other.trx || '').trim().toUpperCase() === trx
+      );
+      if (duplicateApproved) {
+        return { state: 'duplicate', label: `ডুপ্লিকেট TrxID (আগে ${duplicateApproved.orderId}-এ ব্যবহৃত)`, sms: null };
+      }
+
+      const matchedSms = liveSmsCache.find(s => String(s.trxId || '').trim().toUpperCase() === trx);
+      if (!matchedSms) {
+        return { state: 'unmatched', label: 'SMS পাওয়া যায়নি', sms: null };
+      }
+      if (matchedSms.usedForOrderId && matchedSms.usedForOrderId !== order.orderId) {
+        return { state: 'duplicate', label: `SMS আগে ${matchedSms.usedForOrderId}-এ ব্যবহৃত`, sms: matchedSms };
+      }
+      if (matchedSms.amount + 0.01 < orderAmt) {
+        return { state: 'amount_mismatch', label: `টাকা কম! (SMS: ৳${matchedSms.amount}, অর্ডার: ৳${orderAmt})`, sms: matchedSms };
+      }
+      return { state: 'matched', label: `SMS ম্যাচড (৳${matchedSms.amount})`, sms: matchedSms };
+    }
+
+    let isMatchingRunning = false;
+    function runAutoTrxMatching(showFeedback = false) {
+      if (isMatchingRunning) return;
+      isMatchingRunning = true;
+      try {
+        const autoApprove = cmsData.settings.autoApproveMatched !== false;
+        let autoApprovedCount = 0;
+
+        liveOrdersCache.forEach(order => {
+          const currentStatus = order.status || 'Pending';
+          if (currentStatus !== 'Pending') return;
+          const res = evaluateOrderMatch(order);
+          if (res.state === 'matched' && autoApprove) {
+            autoApprovedCount++;
+            order.status = 'Approved';
+            order.verifiedAt = Date.now();
+            if (res.sms) res.sms.usedForOrderId = order.orderId;
+
+            if (isFirebaseReady && rtdb && order._fbKey) {
+              rtdb.ref(`orders/${order._fbKey}`).update({
+                status: 'Approved',
+                verifiedAt: Date.now(),
+                matchedSmsKey: res.sms ? (res.sms._fbKey || '') : ''
+              }).catch(e => console.error('Auto-approve order error:', e));
+            }
+            if (isFirebaseReady && rtdb) {
+              rtdb.ref(`orderStatus/${cleanOrderKey(order.orderId)}`).set({
+                status: 'Approved',
+                updatedAt: Date.now()
+              }).catch(() => {});
+            }
+            if (isFirebaseReady && rtdb && res.sms && res.sms._fbKey) {
+              rtdb.ref(`smsLogs/${res.sms._fbKey}`).update({
+                usedForOrderId: order.orderId
+              }).catch(e => console.error('Mark SMS used error:', e));
+            }
+          }
+        });
+
+        try {
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrdersCache));
+          localStorage.setItem(SMS_STORAGE_KEY, JSON.stringify(liveSmsCache));
+        } catch (e) {}
+
+        if (autoApprovedCount > 0) {
+          showToast(`${autoApprovedCount}টি অর্ডার অটো-ভেরিফাই হয়ে Approved হয়েছে!`);
+        } else if (showFeedback) {
+          showToast('ম্যাচিং চেক সম্পন্ন হয়েছে।');
+        }
+      } finally {
+        isMatchingRunning = false;
+        updateOrdersIndicator();
+        renderAdminOrdersList();
+        renderAdminVerificationTab();
+      }
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = liveOrdersCache.find(o => o.orderId === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      order.verifiedAt = Date.now();
+      try {
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(liveOrdersCache));
+      } catch (e) {}
+      if (isFirebaseReady && rtdb && order._fbKey) {
+        rtdb.ref(`orders/${order._fbKey}`).update({
+          status: newStatus,
+          verifiedAt: Date.now()
+        }).catch(err => console.error('Order status update error:', err));
+      }
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref(`orderStatus/${cleanOrderKey(order.orderId)}`).set({
+          status: newStatus,
+          updatedAt: Date.now()
+        }).catch(() => {});
+      }
+      updateOrdersIndicator();
+      renderAdminOrdersList();
+      renderAdminVerificationTab();
+      showToast(`অর্ডার ${orderId} → ${newStatus} করা হয়েছে।`);
+    }
+
+    function toggleAutoApproveSetting(enabled) {
+      cmsData.settings.autoApproveMatched = !!enabled;
+      persistCMSData();
+      if (enabled) runAutoTrxMatching(true);
+      showToast(enabled ? 'অটো-অ্যাপ্রুভ চালু হয়েছে!' : 'অটো-অ্যাপ্রুভ বন্ধ করা হয়েছে।');
+    }
+
+    function fillSampleBkashSms() {
+      const pending = liveOrdersCache.find(o => (o.status || 'Pending') === 'Pending' && o.trx);
+      const sampleTrx = pending ? pending.trx : 'BKA7X9M2Q1';
+      const sampleAmt = pending ? getOrderNumericPrice(pending) : 250;
+      const sampleText = `You have received Tk ${sampleAmt.toFixed(2)} from 01711223344. Ref RGBD. Fee Tk 0.00. Balance Tk 5,250.00. TrxID ${sampleTrx} at 14/12/2026 13:50`;
+      const el = document.getElementById('manual-sms-input');
+      if (el) el.value = sampleText;
+    }
+
+    function submitManualSms() {
+      const el = document.getElementById('manual-sms-input');
+      const rawText = (el ? el.value : '').trim();
+      if (!rawText) {
+        showToast('দয়া করে আগে SMS টেক্সট পেস্ট করুন।');
+        return;
+      }
+      const parsed = parseMobileBankingSMS(rawText);
+      if (!parsed.trxId) {
+        showToast('এই মেসেজে কোনো TrxID/TxnID পাওয়া যায়নি!');
+        return;
+      }
+      const smsObj = normalizeSmsRecord({
+        rawText,
+        provider: parsed.provider,
+        trxId: parsed.trxId,
+        amount: parsed.amount,
+        senderPhone: parsed.senderPhone,
+        source: 'manual_admin',
+        timestamp: Date.now(),
+        date: new Date().toLocaleString('bn-BD')
+      });
+      if (el) el.value = '';
+
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('smsLogs').push(smsObj).then(() => {
+          showToast(`SMS (${smsObj.trxId} - ৳${smsObj.amount}) যুক্ত হয়েছে!`);
+        }).catch(err => {
+          console.error('SMS push error:', err);
+          showToast('SMS সেভ করতে সমস্যা হয়েছে!');
+        });
+      } else {
+        liveSmsCache = [smsObj, ...liveSmsCache];
+        runAutoTrxMatching(true);
+      }
+    }
+
+    function clearSmsLogs() {
+      liveSmsCache = [];
+      localStorage.removeItem(SMS_STORAGE_KEY);
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('smsLogs').remove().catch(err => console.error('Clear SMS error:', err));
+      }
+      renderAdminVerificationTab();
+      renderAdminOrdersList();
+      showToast('সব SMS লগ ক্লিয়ার করা হয়েছে।');
+    }
+
+    function copyTextValue(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg || 'কপি হয়েছে!');
+      }).catch(() => {
+        showToast('কপি করা যায়নি, ম্যানুয়ালি সিলেক্ট করে কপি করুন।');
+      });
+    }
+
+    function renderAdminVerificationTab() {
+      const totalEl = document.getElementById('stat-total-orders');
+      if (!totalEl) return;
+      const orders = Array.isArray(liveOrdersCache) ? liveOrdersCache : [];
+      const approvedCount = orders.filter(o => o.status === 'Approved').length;
+      const pendingCount = orders.filter(o => (o.status || 'Pending') === 'Pending').length;
+
+      totalEl.textContent = orders.length;
+      document.getElementById('stat-approved-orders').textContent = approvedCount;
+      document.getElementById('stat-pending-orders').textContent = pendingCount;
+      document.getElementById('stat-total-sms').textContent = liveSmsCache.length;
+
+      const badge = document.getElementById('admin-pending-badge');
+      if (badge) {
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      const toggleEl = document.getElementById('toggle-auto-approve');
+      if (toggleEl) toggleEl.checked = cmsData.settings.autoApproveMatched !== false;
+
+      const smsCountEl = document.getElementById('admin-sms-count');
+      if (smsCountEl) smsCountEl.textContent = liveSmsCache.length;
+
+      const smsList = document.getElementById('admin-sms-list');
+      if (!smsList) return;
+      if (liveSmsCache.length === 0) {
+        smsList.innerHTML = `<div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 text-center text-xs text-zinc-400">এখনো কোনো পেমেন্ট SMS আসেনি। উপরের বক্সে একটি SMS পেস্ট করে টেস্ট করতে পারেন।</div>`;
+        return;
+      }
+
+      smsList.innerHTML = liveSmsCache.map(s => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-pink-500/15 border border-pink-500/30 text-pink-300 font-bold">${escapeHtml(s.provider || 'MOBILE')}</span>
+              <span class="font-mono font-bold text-amber-400">TrxID: ${escapeHtml(s.trxId || 'N/A')}</span>
+              <span class="font-bold text-emerald-400">৳${escapeHtml(String(s.amount || 0))}</span>
+              ${s.senderPhone ? `<span class="text-zinc-400 font-mono">(${escapeHtml(s.senderPhone)})</span>` : ''}
+            </div>
+            <div class="text-[11px] text-zinc-400 line-clamp-2">${escapeHtml(s.rawText)}</div>
+            <div class="text-[10px] text-zinc-500">${escapeHtml(s.date || '')}</div>
+          </div>
+          <div class="shrink-0">
+            ${s.usedForOrderId
+              ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">ব্যবহৃত (${escapeHtml(s.usedForOrderId)})</span>`
+              : `<span class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300">অব্যবহৃত</span>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderAdminOrdersList() {
       const container = document.getElementById('admin-orders-list');
+      if (!container) return;
       const orders = (Array.isArray(liveOrdersCache) && liveOrdersCache.length > 0) ? liveOrdersCache : loadLocalOrders();
       document.getElementById('admin-orders-count').textContent = orders.length;
 
@@ -4337,24 +5384,59 @@
         return;
       }
 
-      container.innerHTML = orders.map(o => `
-        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-mono font-bold text-emerald-400">${escapeHtml(o.orderId)}</span>
-            <span class="text-zinc-500 ml-2">${escapeHtml(o.date)}</span>
-            <div class="text-white font-semibold text-sm mt-0.5">${escapeHtml(o.productTitle)} (৳${escapeHtml(o.price)}) ${o.coupon ? `<span class="text-amber-400 text-xs">[কুপন: ${escapeHtml(o.coupon)}]</span>` : ''}</div>
-            <div class="text-zinc-300 mt-1 flex flex-wrap items-center gap-2">
-              <span>ক্রেতা: <strong class="text-white">${escapeHtml(o.customerName)}</strong></span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono">
-                <i class="fa-solid fa-phone text-[10px] mr-1"></i>নম্বর: ${escapeHtml(o.contact)}
-              </span>
+      container.innerHTML = orders.map(o => {
+        const status = o.status || 'Pending';
+        const match = evaluateOrderMatch(o);
+        let statusBadge = '';
+        if (status === 'Approved') {
+          statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Approved</span>`;
+        } else if (status === 'Rejected') {
+          statusBadge = `<span class="px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i>Rejected</span>`;
+        } else {
+          if (match.state === 'matched') {
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">✅ ${escapeHtml(match.label)}</span>`;
+          } else if (match.state === 'amount_mismatch') {
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-semibold">⚠️ ${escapeHtml(match.label)}</span>`;
+          } else if (match.state === 'duplicate') {
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-red-500/20 border border-red-500/40 text-red-300 font-semibold">🚫 ${escapeHtml(match.label)}</span>`;
+          } else if (match.state === 'expired_last4') {
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-semibold">⌛ ${escapeHtml(match.label)}</span>`;
+          } else {
+            statusBadge = `<span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700 text-zinc-300">⏳ ${escapeHtml(match.label)}</span>`;
+          }
+        }
+
+        const waPhone = String(o.contact || '').replace(/[^\d]/g, '');
+        const waMsg = encodeURIComponent(`হ্যালো ${o.customerName}, Real RGBD থেকে আপনার অর্ডার (${o.orderId} - ${o.productTitle}) ভেরিফাই হয়েছে!`);
+
+        return `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex flex-col gap-3 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-bold text-emerald-400">${escapeHtml(o.orderId)}</span>
+                <span class="text-zinc-500">${escapeHtml(o.date)}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-white font-semibold text-sm mt-1">${escapeHtml(o.productTitle)} (৳${escapeHtml(o.price)}) ${o.coupon ? `<span class="text-amber-400 text-xs">[কুপন: ${escapeHtml(o.coupon)}]</span>` : ''}</div>
+              <div class="text-zinc-300 mt-1 flex flex-wrap items-center gap-2">
+                <span>ক্রেতা: <strong class="text-white">${escapeHtml(o.customerName)}</strong></span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono">
+                  <i class="fa-solid fa-phone text-[10px] mr-1"></i>নম্বর: ${escapeHtml(o.contact)}
+                </span>
+              </div>
+            </div>
+            <div class="bg-darkBg border border-zinc-800 px-3 py-2 rounded-lg font-mono text-zinc-200 self-start sm:self-center">
+              ${escapeHtml(o.method)}: <strong class="text-amber-400">${escapeHtml(o.trx)}</strong>
             </div>
           </div>
-          <div class="bg-darkBg border border-zinc-800 px-3 py-2 rounded-lg font-mono text-zinc-200 self-start sm:self-center">
-            ${escapeHtml(o.method)}: <strong class="text-amber-400">${escapeHtml(o.trx)}</strong>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
+            ${status !== 'Approved' ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.orderId)}', 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold cursor-pointer"><i class="fa-solid fa-check mr-1"></i>Approve করুন</button>` : ''}
+            ${status !== 'Rejected' ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.orderId)}', 'Rejected')" class="px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/30 text-red-300 font-semibold cursor-pointer"><i class="fa-solid fa-xmark mr-1"></i>Reject</button>` : ''}
+            ${waPhone ? `<a href="https://wa.me/${waPhone.startsWith('88') ? waPhone : '88' + waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-300 font-semibold inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>WhatsApp-এ মেসেজ</a>` : ''}
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function clearOrdersLog() {
