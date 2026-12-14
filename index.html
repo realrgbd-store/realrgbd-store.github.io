@@ -238,6 +238,13 @@
           <span class="rail-label text-sm font-medium">আমার অর্ডার</span>
           <span id="rail-orders-dot" class="w-2 h-2 rounded-full bg-emerald-500 ml-auto shrink-0"></span>
         </button>
+        <button type="button" onclick="openWishlistModal()" title="উইশলিস্ট (Wishlist)" class="rail-item w-full flex items-center gap-3.5 px-2.5 py-2.5 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-800/80 transition-all cursor-pointer relative">
+          <div class="w-6 h-6 flex items-center justify-center shrink-0 text-base text-rose-400">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <span class="rail-label text-sm font-medium">উইশলিস্ট</span>
+          <span id="rail-wishlist-badge" class="hidden ml-auto px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+        </button>
       </nav>
     </div>
 
@@ -547,6 +554,15 @@
             </div>
           </div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- CUSTOM PANELS SHOWCASE (Managed from Admin Panel)         -->
+  <!-- ========================================================= -->
+  <section id="custom-panels-section" class="hidden py-10 sm:py-14 border-t border-zinc-800/60 bg-darkBg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="custom-panels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
 
@@ -876,7 +892,48 @@
               <span id="detail-old-price" class="text-sm text-zinc-500 line-through"></span>
               <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">ইনস্ট্যান্ট অ্যাক্সেস</span>
             </div>
-            <p id="detail-desc" class="text-sm text-zinc-300 leading-relaxed pt-1"></p>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="detail-rating-summary" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold">
+            <i class="fa-solid fa-star"></i> 0.0 (0)
+          </span>
+          <span id="detail-sold-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold">
+            <i class="fa-solid fa-fire"></i> ০টি বিক্রি হয়েছে
+          </span>
+        </div>
+        <button type="button" id="detail-wishlist-btn" onclick="toggleWishlistFromDetail()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-regular fa-heart text-rose-400"></i>
+          <span>উইশলিস্ট</span>
+        </button>
+      </div>
+      <p id="detail-desc" class="text-sm text-zinc-300 leading-relaxed pt-1"></p>
+
+      <!-- Optional Customer Product Rating Section -->
+      <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4 mb-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h5 class="text-xs font-bold text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span>প্রোডাক্ট রেটিং ও রিভিউ (ঐচ্ছিক)</span>
+          </h5>
+          <span class="text-[11px] text-zinc-400">সব ক্রেতারা দেখতে পাবেন</span>
+        </div>
+        <div class="flex items-center gap-1.5" id="detail-star-picker">
+          <button type="button" onclick="selectDetailRatingStar(1)" data-star="1" class="star-pick-btn text-xl text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="selectDetailRatingStar(2)" data-star="2" class="star-pick-btn text-xl text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="selectDetailRatingStar(3)" data-star="3" class="star-pick-btn text-xl text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="selectDetailRatingStar(4)" data-star="4" class="star-pick-btn text-xl text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+          <button type="button" onclick="selectDetailRatingStar(5)" data-star="5" class="star-pick-btn text-xl text-zinc-600 hover:text-amber-400 transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+          <span id="detail-selected-star-text" class="text-xs text-zinc-400 ml-2">স্টার সিলেক্ট করুন</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" id="rating-user-name" placeholder="আপনার নাম (ঐচ্ছিক)" class="bg-darkBg border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+          <input type="text" id="rating-user-comment" placeholder="সংক্ষিপ্ত মতামত (ঐচ্ছিক)" class="sm:col-span-2 bg-darkBg border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+        </div>
+        <button type="button" onclick="submitProductRating()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs cursor-pointer">
+          রেটিং সাবমিট করুন
+        </button>
+        <div id="detail-reviews-list" class="space-y-1.5 max-h-28 overflow-y-auto pt-1"></div>
+      </div>
           </div>
         </div>
 
@@ -946,44 +1003,41 @@
 
         <div id="checkout-cart-items-list" class="hidden bg-zinc-900/50 border border-zinc-800/80 rounded-xl p-3 mb-4 space-y-1.5 text-xs max-h-24 overflow-y-auto"></div>
 
-        <!-- DISCOUNT / COUPON CODE INPUT BOX -->
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded-xl p-3 mb-4">
-          <label class="block text-[11px] font-semibold text-zinc-400 mb-1.5">
-            <i class="fa-solid fa-ticket text-amber-400 mr-1"></i>ডিসকাউন্ট বা প্রোমো কোড আছে?
-          </label>
-          <div class="flex gap-2">
-            <input type="text" id="checkout-coupon-input" placeholder="যেমন: RGBD20" class="flex-1 bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-white uppercase font-mono outline-none" disabled="">
-            <button type="button" id="apply-coupon-btn" onclick="applyCheckoutCoupon()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors cursor-pointer shrink-0 hidden">
-              Apply
-            </button>
-            <button type="button" id="remove-coupon-btn" onclick="removeCheckoutCoupon()" class="px-3 py-2 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 font-bold text-xs transition-colors cursor-pointer shrink-0">
-              মুছুন
-            </button>
+        <!-- COMPACT COLLAPSIBLE PROMO CODE SECTION -->
+        <div class="mb-3.5">
+          <button type="button" id="promo-toggle-btn" onclick="togglePromoBox(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-[11px] font-semibold text-amber-300 transition-colors cursor-pointer">
+            <i class="fa-solid fa-ticket"></i>
+            <span>প্রোমো কোড আছে?</span>
+          </button>
+          <div id="promo-expand-box" class="hidden bg-zinc-900/60 border border-zinc-800 rounded-xl p-3 mt-1.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-semibold text-zinc-400">
+                <i class="fa-solid fa-ticket text-amber-400 mr-1"></i>প্রোমো / ডিসকাউন্ট কোড লিখুন:
+              </label>
+              <button type="button" onclick="togglePromoBox(false)" class="text-[11px] text-zinc-500 hover:text-zinc-300 cursor-pointer">বন্ধ করুন ×</button>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="checkout-coupon-input" placeholder="যেমন: RGBD20" class="flex-1 bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-white uppercase font-mono outline-none">
+              <button type="button" id="apply-coupon-btn" onclick="applyCheckoutCoupon()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors cursor-pointer shrink-0">
+                Apply
+              </button>
+              <button type="button" id="remove-coupon-btn" onclick="removeCheckoutCoupon()" class="px-3 py-2 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 font-bold text-xs transition-colors cursor-pointer shrink-0 hidden">
+                মুছুন
+              </button>
+            </div>
+            <p id="coupon-feedback-msg" class="text-[11px] mt-1.5 font-medium text-emerald-400 hidden"></p>
           </div>
-          <p id="coupon-feedback-msg" class="text-[11px] mt-1.5 font-medium text-emerald-400">অভিনন্দন! "EE" কোডে ৳99 টাকা ডিসকাউন্ট যুক্ত হয়েছে।</p>
         </div>
 
-        <!-- 3 Payment Methods: bKash, Nagad, PayPal -->
+        <!-- Payment Methods: bKash, Nagad, PayPal (Configurable On/Off from Admin) -->
         <label class="block text-xs font-semibold text-zinc-400 mb-2">পেমেন্ট মাধ্যম সিলেক্ট করুন:</label>
-        <div class="grid grid-cols-3 gap-2 mb-4">
+        <div id="payment-methods-grid" class="grid grid-cols-3 gap-2 mb-4">
           <button type="button" id="btn-bkash" onclick="selectPayment('bkash')" class="py-2.5 px-2 rounded-xl border-2 border-pink-500 bg-pink-500/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer">
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="32" height="32" rx="7" fill="#E2136E"/>
-              <path d="M15.2 6.5L10.8 14.3L16.4 16.5L15.2 6.5Z" fill="#FFFFFF"/>
-              <path d="M15.2 6.5L22.5 13.6L16.4 16.5L15.2 6.5Z" fill="#FFD1E4"/>
-              <path d="M10.8 14.3L7.5 18.8L13.7 19.6L16.4 16.5L10.8 14.3Z" fill="#FFC0DB"/>
-              <path d="M16.4 16.5L13.7 19.6L18.6 25.5L22.5 13.6L16.4 16.5Z" fill="#FFFFFF"/>
-              <path d="M22.5 13.6L25.5 15.2L21.8 18.8L18.6 25.5L22.5 13.6Z" fill="#FFB0D2"/>
-            </svg>
+<img src="data:image/png;base64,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" alt="bKash" class="w-6 h-6 object-contain shrink-0 rounded-md bg-white p-0.5">
             <span>bKash</span>
           </button>
           <button type="button" id="btn-nagad" onclick="selectPayment('nagad')" class="py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer">
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="32" height="32" rx="7" fill="#F26522"/>
-              <circle cx="16" cy="16" r="9" fill="#FFFFFF"/>
-              <path d="M16 9.5C13.5 12.2 12.2 14.6 12.2 17.2C12.2 19.8 13.9 21.8 16 21.8C18.1 21.8 19.8 19.8 19.8 17.2C19.8 14.6 18.5 12.2 16 9.5Z" fill="#ED1C24"/>
-              <path d="M16 13.2C14.8 14.8 14.2 16.2 14.2 17.7C14.2 19.1 15 20.2 16 20.2C17 20.2 17.8 19.1 17.8 17.7C17.8 16.2 17.2 14.8 16 13.2Z" fill="#F7941D"/>
-            </svg>
+<img src="data:image/png;base64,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" alt="Nagad" class="w-6 h-6 object-contain shrink-0 rounded-md bg-white p-0.5">
             <span>Nagad</span>
           </button>
           <button type="button" id="btn-paypal" onclick="selectPayment('paypal')" class="py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer">
@@ -991,20 +1045,49 @@
             <span>PayPal</span>
           </button>
         </div>
+        <div id="disabled-payment-notice" class="hidden bg-amber-950/30 border border-amber-500/30 rounded-xl px-3 py-2 mb-4 text-[11px] text-amber-300 leading-relaxed flex items-start gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 shrink-0"></i>
+          <span id="disabled-payment-notice-text">আমাদের কিছু যান্ত্রিক সমস্যার কারণে এই পেমেন্ট মাধ্যমটি এখন চালু রাখা সম্ভব হচ্ছে না।</span>
+        </div>
 
         <div id="payment-instruction-box" class="bg-pink-950/20 border border-pink-500/30 rounded-xl p-4 mb-4">
           <div class="flex items-center justify-between mb-2">
             <span id="payment-label" class="text-xs font-semibold text-pink-400">বিকাশ পার্সোনাল নম্বর (Send Money):</span>
             <span id="payment-type-tag" class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded">Personal</span>
           </div>
-          <div class="flex items-center justify-between gap-2 bg-darkBg/90 border border-zinc-800 rounded-lg px-3 py-2">
-            <span id="merchant-number" class="font-mono text-xs sm:text-sm font-bold text-white truncate">01606484476</span>
-            <button type="button" onclick="copyMerchantNumber()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-white px-2.5 py-1.5 rounded-md font-medium flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer">
+          <div class="flex items-center justify-between gap-2 bg-darkBg/90 border border-zinc-800 rounded-lg px-3 py-2.5">
+            <span id="merchant-number" class="font-mono text-sm font-bold text-white truncate">01606484476</span>
+            <button type="button" onclick="copyMerchantNumber()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-white px-2.5 py-1.5 rounded-md font-medium flex items-center gap-1 cursor-pointer shrink-0">
               <i class="fa-regular fa-copy"></i>
               <span>কপি</span>
             </button>
           </div>
-          <p id="payment-note-text" class="text-[11px] text-zinc-400 mt-2 leading-relaxed">* উপরের নম্বরে <strong class="text-white">৳<span id="instruction-amount">৯৯</span></strong> Send Money করে নিচের ফর্মে Transaction ID দিন।</p>
+          <p id="payment-note-text" class="text-xs text-zinc-300 mt-2.5 leading-relaxed">এই নম্বরে <strong class="text-emerald-400">৳<span id="instruction-amount">৯৯</span></strong> টাকা Send Money করুন, তারপর নিচের ফর্মে Transaction ID দিন।</p>
+          <button type="button" id="direct-send-btn" onclick="directSendPayment()" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Direct Send (নম্বর কপি ও অ্যাপ ওপেন)</span>
+          </button>
+        </div>
+
+        <!-- Free Checkout Bar (Shown when Promo makes Total = 0) -->
+        <div id="free-checkout-bar" class="hidden mb-3">
+          <div class="bg-emerald-950/30 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-gift"></i>
+                <span>প্রোমোকোডে ১০০% ছাড় — সম্পূর্ণ ফ্রি!</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">FREE (৳০)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="text" id="free-cust-name" placeholder="আপনার নাম *" class="w-full bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+              <input type="text" id="free-cust-contact" placeholder="মোবাইল নম্বর / ইমেইল *" class="w-full bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            </div>
+            <button type="button" onclick="submitFreeOrder()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>ফ্রি (Free) — অর্ডার কনফার্ম করুন</span>
+            </button>
+          </div>
         </div>
 
         <!-- Step 1 Action Bar: "Pay করেছি" + "টিউটোরিয়াল দেখুন" -->
@@ -1080,6 +1163,31 @@
           <div class="flex justify-between">
             <span class="text-zinc-400">পেমেন্ট ও TrxID:</span>
             <span id="receipt-trx" class="font-mono text-zinc-200">BKASH (SFDSD)</span>
+          </div>
+        </div>
+
+        <!-- Underpayment Remaining Box -->
+        <div id="receipt-underpaid-box" class="hidden bg-amber-950/35 border border-amber-500/40 rounded-xl p-3.5 mb-4 text-left space-y-2.5">
+          <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="receipt-underpaid-title">টাকা কম পাঠানো হয়েছে!</span>
+          </div>
+          <p id="receipt-underpaid-desc" class="text-[11px] text-zinc-300 leading-relaxed"></p>
+          <div class="flex items-center gap-2 pt-1">
+            <input type="text" id="remaining-trx-input" placeholder="বাকি টাকার নতুন TrxID (যদি থাকে)" class="flex-1 bg-darkBg border border-zinc-700 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white font-mono outline-none">
+            <button type="button" onclick="submitRemainingPaymentTrx()" class="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs shrink-0 cursor-pointer">পাঠান</button>
+          </div>
+        </div>
+
+        <!-- 1-Minute Pending Timer + WhatsApp Prompt -->
+        <div id="receipt-wait-timer-box" class="hidden bg-zinc-900/80 border border-zinc-800 rounded-xl p-3 mb-4 text-center space-y-2">
+          <div id="receipt-wait-countdown-text" class="text-[11px] text-zinc-400">অটো-ভেরিফিকেশন চলছে...</div>
+          <div id="receipt-wait-wa-prompt" class="hidden space-y-2 pt-1">
+            <p class="text-xs font-semibold text-emerald-300">১ মিনিট হয়ে গেছে, এখনো কনফার্ম হয়নি? দ্রুত ডেলিভারির জন্য আমাদের WhatsApp-এ মেসেজ দিন:</p>
+            <a id="receipt-wait-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>WhatsApp-এ মেসেজ দিন</span>
+            </a>
           </div>
         </div>
 
@@ -1218,7 +1326,7 @@
   <!-- FULL VISUAL CMS / ADMIN DASHBOARD MODAL                   -->
   <!-- ========================================================= -->
   <div id="admin-dashboard-modal" class="fixed inset-0 z-50 items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md overflow-y-auto hidden">
-    <div class="bg-cardBg border border-zinc-800 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh]">
+    <div class="bg-cardBg border border-zinc-800 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col h-[90vh] max-h-[90vh]">
       <div class="px-5 py-4 bg-zinc-900 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg rgb-glow-btn flex items-center justify-center text-white text-sm font-bold">
@@ -1244,41 +1352,46 @@
         </div>
       </div>
 
-      <!-- Admin Navigation Tabs -->
-      <div class="flex overflow-x-auto bg-zinc-950/80 border-b border-zinc-800 px-4 pt-2 gap-2 shrink-0">
-        <button type="button" onclick="switchAdminTab('categories', this)" class="admin-tab-btn active px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap cursor-pointer border-emerald-500 text-white">
-          <i class="fa-solid fa-layer-group mr-1.5 text-emerald-400"></i>ক্যাটাগরি
+      <!-- Admin Body: Left Vertical Sidebar + Right Content -->
+      <div class="flex flex-col md:flex-row flex-1 min-h-0 overflow-hidden">
+      <!-- Admin Navigation Sidebar (Vertical on Left) -->
+      <div class="flex md:flex-col overflow-x-auto md:overflow-y-auto bg-zinc-950/90 border-b md:border-b-0 md:border-r border-zinc-800 p-2 md:p-3 gap-1.5 shrink-0 md:w-60">
+        <button type="button" onclick="switchAdminTab('categories', this)" class="admin-tab-btn active w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all bg-emerald-500/15 border-emerald-500/40 text-white">
+          <i class="fa-solid fa-layer-group text-emerald-400 w-4 text-center shrink-0"></i><span>ক্যাটাগরি</span>
         </button>
-        <button type="button" onclick="switchAdminTab('products', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-book mr-1.5 text-emerald-400"></i>প্রোডাক্ট ও ফাইল
+        <button type="button" onclick="switchAdminTab('products', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-book text-emerald-400 w-4 text-center shrink-0"></i><span>প্রোডাক্ট ও ফাইল</span>
         </button>
-        <button type="button" onclick="switchAdminTab('coupons', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-ticket mr-1.5 text-amber-400"></i>ডিসকাউন্ট কোড
+        <button type="button" onclick="switchAdminTab('coupons', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-ticket text-amber-400 w-4 text-center shrink-0"></i><span>ডিসকাউন্ট কোড</span>
         </button>
-        <button type="button" onclick="switchAdminTab('buyers', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-users mr-1.5 text-cyan-400"></i>লাইভ ক্রেতা লিস্ট
+        <button type="button" onclick="switchAdminTab('buyers', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-users text-cyan-400 w-4 text-center shrink-0"></i><span>লাইভ ক্রেতা লিস্ট</span>
         </button>
-        <button type="button" onclick="switchAdminTab('orders', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-receipt mr-1.5 text-blue-400"></i>অর্ডার ও ক্রেতার নম্বর
+        <button type="button" onclick="switchAdminTab('orders', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-receipt text-blue-400 w-4 text-center shrink-0"></i><span>অর্ডার ও ক্রেতার নম্বর</span>
         </button>
-        <button type="button" onclick="switchAdminTab('verification', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-shield-check mr-1.5 text-emerald-400"></i>পেমেন্ট ও SMS ভেরিফিকেশন <span id="admin-pending-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+        <button type="button" onclick="switchAdminTab('verification', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-shield-halved text-emerald-400 w-4 text-center shrink-0"></i><span>পেমেন্ট ও SMS</span><span id="admin-pending-badge" class="hidden ml-auto px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
         </button>
-        <button type="button" onclick="switchAdminTab('videos', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-brands fa-youtube mr-1.5 text-red-400"></i>ইউটিউব ও ভিডিও
+        <button type="button" onclick="switchAdminTab('videos', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-brands fa-youtube text-red-400 w-4 text-center shrink-0"></i><span>ইউটিউব ও ভিডিও</span>
         </button>
-        <button type="button" onclick="switchAdminTab('settings', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-wallet mr-1.5 text-pink-400"></i>পেমেন্ট ও হোয়াটসঅ্যাপ
+        <button type="button" onclick="switchAdminTab('settings', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-wallet text-pink-400 w-4 text-center shrink-0"></i><span>পেমেন্ট ও হোয়াটসঅ্যাপ</span>
         </button>
-        <button type="button" onclick="switchAdminTab('faqs', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-circle-question mr-1.5 text-purple-400"></i>FAQ ও ফুটার
+        <button type="button" onclick="switchAdminTab('faqs', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-circle-question text-purple-400 w-4 text-center shrink-0"></i><span>FAQ ও ফুটার</span>
         </button>
-        <button type="button" onclick="switchAdminTab('texts', this)" class="admin-tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 hover:text-white whitespace-nowrap cursor-pointer border-transparent text-zinc-400">
-          <i class="fa-solid fa-font mr-1.5 text-cyan-400"></i>সব লেখা এডিট
+        <button type="button" onclick="switchAdminTab('texts', this)" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-font text-cyan-400 w-4 text-center shrink-0"></i><span>সব লেখা এডিট</span>
+        </button>
+        <button type="button" onclick="switchAdminTab('age-analytics', this); renderAgeAnalyticsTab();" class="admin-tab-btn w-auto md:w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-all border-transparent text-zinc-400 hover:text-white hover:bg-zinc-900">
+          <i class="fa-solid fa-chart-column text-amber-400 w-4 text-center shrink-0"></i><span>পপ-আপ, প্যানেল ও গ্রাফ</span>
         </button>
       </div>
 
-      <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+      <div class="p-5 sm:p-6 pb-10 overflow-y-auto flex-1 min-h-0 space-y-6">
         <!-- ========================================================= -->
         <!-- TAB 0: CATEGORIES MANAGER (ADD / CUSTOMIZE / IMAGE / ICON)-->
         <!-- ========================================================= -->
@@ -1452,6 +1565,10 @@
                 <div>
                   <label class="block text-xs text-zinc-400 mb-1">পূর্বের মূল্য (৳)</label>
                   <input type="text" id="prod-old-price" placeholder="২৫০" class="w-full bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs text-zinc-400 mb-1">বিক্রি সংখ্যা (Sold Count)</label>
+                  <input type="number" min="0" id="prod-sold-count" placeholder="0" value="0" class="w-full bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
                 </div>
                 <div>
                   <label class="block text-xs text-zinc-400 mb-1">ফাইল টাইপ</label>
@@ -2037,20 +2154,38 @@
                 <i class="fa-solid fa-money-bill-transfer mr-1.5"></i>পেমেন্ট ও হোয়াটসঅ্যাপ সেটিংস (ডান নিচে ফ্লোটিং বাটনসহ)
               </h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs text-zinc-400 mb-1">bKash পার্সোনাল নম্বর *</label>
-                  <input type="text" id="set-bkash" required="" placeholder="01606484476" class="w-full bg-darkBg border border-zinc-700 focus:border-pink-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
+                <div class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-3">
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-semibold text-pink-400">bKash পার্সোনাল নম্বর</label>
+                    <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
+                      <input type="checkbox" id="set-enable-bkash" checked class="w-4 h-4 accent-pink-500 cursor-pointer">
+                      <span>চালু (On)</span>
+                    </label>
+                  </div>
+                  <input type="text" id="set-bkash" placeholder="01606484476" class="w-full bg-darkBg border border-zinc-700 focus:border-pink-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
                 </div>
-                <div>
-                  <label class="block text-xs text-zinc-400 mb-1">Nagad পার্সোনাল নম্বর *</label>
-                  <input type="text" id="set-nagad" required="" placeholder="01887372523" class="w-full bg-darkBg border border-zinc-700 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
+                <div class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-3">
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-semibold text-orange-400">Nagad পার্সোনাল নম্বর</label>
+                    <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
+                      <input type="checkbox" id="set-enable-nagad" checked class="w-4 h-4 accent-orange-500 cursor-pointer">
+                      <span>চালু (On)</span>
+                    </label>
+                  </div>
+                  <input type="text" id="set-nagad" placeholder="01887372523" class="w-full bg-darkBg border border-zinc-700 focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
                 </div>
-                <div>
-                  <label class="block text-xs text-zinc-400 mb-1">PayPal ইমেইল *</label>
-                  <input type="email" id="set-paypal" required="" placeholder="mdforidulislam19910201@gmail.com" class="w-full bg-darkBg border border-zinc-700 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
+                <div class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-3">
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-semibold text-blue-400">PayPal ইমেইল</label>
+                    <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
+                      <input type="checkbox" id="set-enable-paypal" checked class="w-4 h-4 accent-blue-500 cursor-pointer">
+                      <span>চালু (On)</span>
+                    </label>
+                  </div>
+                  <input type="email" id="set-paypal" placeholder="mdforidulislam19910201@gmail.com" class="w-full bg-darkBg border border-zinc-700 focus:border-blue-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
                 </div>
-                <div>
-                  <label class="block text-xs text-emerald-400 font-semibold mb-1">
+                <div class="bg-zinc-950/60 border border-zinc-800 rounded-xl p-3">
+                  <label class="block text-xs text-emerald-400 font-semibold mb-2">
                     <i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp নম্বর (+88 সহ - ডান নিচে কানেক্ট থাকবে) *
                   </label>
                   <input type="text" id="set-whatsapp" required="" placeholder="+8801606484476" class="w-full bg-darkBg border border-emerald-500/40 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono outline-none">
@@ -2230,6 +2365,98 @@
         </div>
 
         <!-- ========================================================= -->
+        <!-- TAB 9: VISITOR AGE ANALYTICS & GRAPH                      -->
+        <!-- ========================================================= -->
+        <div id="tab-age-analytics" class="admin-tab-content space-y-6 hidden">
+          <!-- Age Gate On/Off Switch -->
+          <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                <span>বয়স যাচাই পপ-আপ (অন / অফ)</span>
+              </h4>
+              <p class="text-xs text-zinc-400 mt-1">সাইটে ঢোকার সময় "আপনার বয়স কত?" পপ-আপটি দেখাতে চাইলে চালু রাখুন, না চাইলে বন্ধ করে দিন।</p>
+            </div>
+            <label class="flex items-center gap-2.5 cursor-pointer bg-darkBg border border-zinc-700 px-4 py-2.5 rounded-xl text-xs font-bold text-white shrink-0">
+              <input type="checkbox" id="toggle-age-gate-enabled" onchange="toggleAgeGateEnabled(this.checked)" class="accent-emerald-500 w-4 h-4">
+              <span>পপ-আপ চালু রাখুন</span>
+            </label>
+          </div>
+
+          <!-- Custom Panels Manager (Add Panel with Name & Picture Upload) -->
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-4">
+            <div>
+              <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                <i class="fa-solid fa-images text-emerald-400"></i>
+                <span>নতুন প্যানেল যোগ করুন (নাম ও ছবি আপলোড)</span>
+              </h4>
+              <p class="text-xs text-zinc-400 mt-0.5">এখান থেকে ছবি ও নাম দিয়ে নতুন প্যানেল যোগ করলে সেটি ওয়েবসাইটে দেখাবে এবং চাইলে অন/অফ বা ডিলিট করতে পারবেন।</p>
+            </div>
+            <form onsubmit="addCustomPanelFromAdmin(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">প্যানেলের নাম *</label>
+                <input type="text" id="custom-panel-name" required="" placeholder="যেমন: স্পেশাল অফার বা নতুন গল্প" class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-400 mb-1">ছবি আপলোড করুন *</label>
+                <input type="file" id="custom-panel-file" accept="image/*" onchange="handleCustomPanelImageUpload(event)" class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-zinc-400 mb-1">সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
+                <input type="text" id="custom-panel-desc" placeholder="প্যানেল সম্পর্কে এক লাইন..." class="w-full bg-darkBg border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+              </div>
+              <div class="sm:col-span-2 flex items-center justify-between gap-3">
+                <span id="custom-panel-img-status" class="text-[11px] text-zinc-400">কোনো ছবি নির্বাচিত হয়নি</span>
+                <button type="submit" class="px-5 py-2.5 rounded-xl rgb-glow-btn text-white font-bold text-xs sm:text-sm cursor-pointer">
+                  <i class="fa-solid fa-plus mr-1"></i>প্যানেল যোগ করুন
+                </button>
+              </div>
+            </form>
+            <div id="admin-custom-panels-list" class="space-y-2.5 pt-2"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5">
+              <div class="text-[11px] text-zinc-400">মোট ভিজিটর</div>
+              <div id="age-stat-total" class="text-xl font-bold text-white mt-0.5">0</div>
+            </div>
+            <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-300">গড় বয়স (Average)</div>
+              <div id="age-stat-avg" class="text-xl font-bold text-emerald-400 mt-0.5">0</div>
+            </div>
+            <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-3.5">
+              <div class="text-[11px] text-amber-300">সবচেয়ে বেশি বয়স গ্রুপ</div>
+              <div id="age-stat-top-group" class="text-base sm:text-lg font-bold text-amber-400 mt-0.5">-</div>
+            </div>
+            <div class="bg-red-950/30 border border-red-500/30 rounded-xl p-3.5">
+              <div class="text-[11px] text-red-300">১৩-এর কম (ব্লকড)</div>
+              <div id="age-stat-blocked" class="text-xl font-bold text-red-400 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                  <i class="fa-solid fa-chart-column text-amber-400"></i>
+                  <span>ভিজিটরদের বয়সের গ্রাফ (Age Distribution)</span>
+                </h4>
+                <p class="text-xs text-zinc-400 mt-0.5">কোন বয়সের মানুষ আপনার ওয়েবসাইটে সবচেয়ে বেশি প্রবেশ করছে তা এখানে গ্রাফে দেখাবে।</p>
+              </div>
+              <button type="button" onclick="clearVisitorAges()" class="text-xs text-red-400 hover:underline cursor-pointer">ডাটা ক্লিয়ার করুন</button>
+            </div>
+            <div id="age-bar-graph-container" class="space-y-3 pt-2"></div>
+          </div>
+
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-3">
+            <h5 class="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+              <i class="fa-solid fa-users text-cyan-400"></i>
+              <span>সর্বশেষ ভিজিটরদের দেওয়া বয়স</span>
+            </h5>
+            <div id="age-exact-breakdown" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
         <!-- TAB 8: ALL SITE TEXTS EDITOR                              -->
         <!-- ========================================================= -->
         <div id="tab-texts" class="admin-tab-content space-y-6 hidden">
@@ -2338,6 +2565,7 @@
             </div>
           </form>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -2684,6 +2912,18 @@
             }, (err) => {
               console.warn('Admin orders read skipped or denied:', err.message);
             });
+
+            rtdb.ref('visitorAges').on('value', (snapshot) => {
+              const rawAges = snapshot.val();
+              if (rawAges && typeof rawAges === 'object') {
+                liveVisitorAges = Object.values(rawAges).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                try { localStorage.setItem(VISITOR_AGES_KEY, JSON.stringify(liveVisitorAges)); } catch (e) {}
+                const dashModal = document.getElementById('admin-dashboard-modal');
+                if (dashModal && !dashModal.classList.contains('hidden')) {
+                  renderAgeAnalyticsTab();
+                }
+              }
+            }, () => {});
 
             smsRefListener = rtdb.ref('smsLogs').on('value', (snapshot) => {
               const rawSms = snapshot.val();
@@ -3059,6 +3299,7 @@
       renderRailCategories();
       populateProductCategoryDropdown();
       renderStorefront();
+      renderCustomPanelsPublic();
       renderFaqs();
       renderVideos();
       renderLiveBuyersWidget();
@@ -3297,10 +3538,17 @@
           const card = document.createElement('div');
           card.className = 'group rgb-border overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col';
 
+          const isWish = wishlistIds.includes(prod.id);
+          const ratingInfo = getProductRatingSummary(prod.id);
+          const soldTotal = getProductSoldCount(prod);
+
           card.innerHTML = `
             <div onclick="openProductDetailModal('${prod.id}')" class="relative aspect-[4/3] bg-zinc-900 overflow-hidden border-b border-zinc-800/80 cursor-pointer">
               ${thumbnailHtml}
               ${prod.badge ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-zinc-950/85 border border-zinc-700/80 text-[10px] sm:text-xs font-bold text-amber-400">${escapeHtml(prod.badge)}</span>` : ''}
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist('${prod.id}')" title="উইশলিস্ট" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-700/80 flex items-center justify-center transition-transform hover:scale-110 cursor-pointer">
+                <i class="${isWish ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-zinc-300'} text-sm"></i>
+              </button>
             </div>
 
             <div class="p-3 sm:p-5 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
@@ -3308,6 +3556,14 @@
                 <h3 onclick="openProductDetailModal('${prod.id}')" class="text-xs sm:text-lg font-bold text-white hover:text-emerald-400 transition-colors line-clamp-2 leading-snug cursor-pointer">
                   ${escapeHtml(prod.title)}
                 </h3>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] sm:text-xs">
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-bold">
+                    <i class="fa-solid fa-star text-[9px]"></i> ${ratingInfo.avg} (${formatToBengaliDigits(ratingInfo.count)})
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">
+                    <i class="fa-solid fa-fire text-[9px]"></i> ${formatToBengaliDigits(soldTotal)}টি বিক্রি
+                  </span>
+                </div>
                 <div class="flex items-baseline gap-1.5 sm:gap-2 mt-1.5">
                   <span class="text-base sm:text-2xl font-extrabold text-emerald-400">৳${escapeHtml(prod.price)}</span>
                   ${prod.oldPrice ? `<span class="text-[11px] sm:text-xs text-zinc-500 line-through">৳${escapeHtml(prod.oldPrice)}</span>` : ''}
@@ -3422,6 +3678,9 @@
       document.getElementById('detail-price').textContent = prod.price;
       document.getElementById('detail-old-price').textContent = prod.oldPrice ? `৳${prod.oldPrice}` : '';
       document.getElementById('detail-desc').textContent = prod.desc || '';
+      currentDetailProductId = prod.id;
+      selectedDetailStar = 0;
+      renderDetailExtras(prod);
 
       const coverBox = document.getElementById('detail-cover-box');
       if (prod.image) {
@@ -3630,6 +3889,22 @@
         ? checkoutItemsList[0].price
         : formatToBengaliDigits(finalNumeric);
 
+      const isFreeOrder = finalNumeric <= 0;
+      const freeBar = document.getElementById('free-checkout-bar');
+      const payBar = document.getElementById('pay-action-bar');
+      const verifyForm = document.getElementById('checkout-verify-form');
+      const payBox = document.getElementById('payment-instruction-box');
+      if (freeBar) freeBar.classList.toggle('hidden', !isFreeOrder);
+      if (payBox) payBox.classList.toggle('hidden', isFreeOrder);
+      if (isFreeOrder) {
+        if (payBar) payBar.classList.add('hidden');
+        if (verifyForm) verifyForm.classList.add('hidden');
+      } else {
+        if (payBar && (!verifyForm || verifyForm.classList.contains('hidden'))) {
+          payBar.classList.remove('hidden');
+        }
+      }
+
       const origEl = document.getElementById('modal-original-price');
       const discountTag = document.getElementById('discount-applied-tag');
 
@@ -3671,7 +3946,7 @@
         return;
       }
 
-      if ((coupon.usedCount || 0) >= coupon.maxUses) {
+      if (Number(coupon.usedCount || 0) >= Number(coupon.maxUses || 1)) {
         feedback.textContent = 'দুঃখিত! এই ডিসকাউন্ট কোডটির ব্যবহারের সীমা শেষ হয়ে গেছে।';
         feedback.className = 'text-[11px] mt-1.5 font-medium text-red-400';
         feedback.classList.remove('hidden');
@@ -3832,6 +4107,8 @@
         breakdownBox.classList.add('hidden');
       }
 
+      togglePromoBox(false);
+      syncEnabledPaymentMethods();
       refreshCheckoutTotalsDisplay();
       document.getElementById('checkout-form-step').classList.remove('hidden');
       document.getElementById('checkout-success-step').classList.add('hidden');
@@ -3851,7 +4128,83 @@
       document.body.style.overflow = '';
     }
 
+    function togglePromoBox(expand) {
+      const btn = document.getElementById('promo-toggle-btn');
+      const box = document.getElementById('promo-expand-box');
+      if (!btn || !box) return;
+      if (expand) {
+        btn.classList.add('hidden');
+        box.classList.remove('hidden');
+        const inp = document.getElementById('checkout-coupon-input');
+        if (inp && !inp.disabled) setTimeout(() => inp.focus(), 50);
+      } else {
+        btn.classList.remove('hidden');
+        box.classList.add('hidden');
+      }
+    }
+
+    function isPaymentMethodEnabled(method) {
+      const s = cmsData.settings || {};
+      if (method === 'bkash') return s.enableBkash !== false;
+      if (method === 'nagad') return s.enableNagad !== false;
+      if (method === 'paypal') return s.enablePaypal !== false;
+      return true;
+    }
+
+    function syncEnabledPaymentMethods() {
+      const enBkash = isPaymentMethodEnabled('bkash');
+      const enNagad = isPaymentMethodEnabled('nagad');
+      const enPaypal = isPaymentMethodEnabled('paypal');
+
+      const btnB = document.getElementById('btn-bkash');
+      const btnN = document.getElementById('btn-nagad');
+      const btnP = document.getElementById('btn-paypal');
+      const notice = document.getElementById('disabled-payment-notice');
+      const noticeText = document.getElementById('disabled-payment-notice-text');
+      const box = document.getElementById('payment-instruction-box');
+      const payBar = document.getElementById('pay-action-bar');
+
+      const disabledNames = [];
+      if (!enBkash) disabledNames.push('bKash');
+      if (!enNagad) disabledNames.push('Nagad');
+      if (!enPaypal) disabledNames.push('PayPal');
+
+      const enabled = [];
+      if (enBkash) enabled.push('bkash');
+      if (enNagad) enabled.push('nagad');
+      if (enPaypal) enabled.push('paypal');
+
+      if (btnB) { btnB.disabled = !enBkash; btnB.classList.remove('hidden'); }
+      if (btnN) { btnN.disabled = !enNagad; btnN.classList.remove('hidden'); }
+      if (btnP) { btnP.disabled = !enPaypal; btnP.classList.remove('hidden'); }
+
+      if (notice && noticeText) {
+        if (disabledNames.length > 0) {
+          notice.classList.remove('hidden');
+          if (enabled.length === 0) {
+            noticeText.textContent = 'আমাদের কিছু যান্ত্রিক সমস্যার কারণে বর্তমানে কোনো পেমেন্ট মাধ্যমই চালু রাখা সম্ভব হচ্ছে না। অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।';
+          } else {
+            noticeText.textContent = `আমাদের কিছু যান্ত্রিক সমস্যার কারণে ${disabledNames.join(', ')} পেমেন্ট মাধ্যমটি এখন ব্যবহার করা সম্ভব হচ্ছে না।`;
+          }
+        } else {
+          notice.classList.add('hidden');
+        }
+      }
+
+      if (enabled.length === 0) {
+        if (box) box.classList.add('hidden');
+        if (payBar) payBar.classList.add('hidden');
+      } else {
+        if (!enabled.includes(selectedPaymentMethod)) {
+          selectPayment(enabled[0]);
+        } else {
+          selectPayment(selectedPaymentMethod);
+        }
+      }
+    }
+
     function selectPayment(method) {
+      if (!isPaymentMethodEnabled(method)) return;
       selectedPaymentMethod = method;
       const btnBkash = document.getElementById('btn-bkash');
       const btnNagad = document.getElementById('btn-nagad');
@@ -3864,10 +4217,13 @@
       const amountVal = document.getElementById('modal-product-price').textContent;
 
       const inactiveClass = 'py-2.5 px-2 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer';
-      btnBkash.className = inactiveClass;
-      btnNagad.className = inactiveClass;
-      btnPaypal.className = inactiveClass;
+      const disabledClass = 'py-2.5 px-2 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-600 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all opacity-40 grayscale cursor-not-allowed';
+      btnBkash.className = isPaymentMethodEnabled('bkash') ? inactiveClass : disabledClass;
+      btnNagad.className = isPaymentMethodEnabled('nagad') ? inactiveClass : disabledClass;
+      btnPaypal.className = isPaymentMethodEnabled('paypal') ? inactiveClass : disabledClass;
 
+      const dsBtn = document.getElementById('direct-send-btn');
+      if (dsBtn) dsBtn.classList.toggle('hidden', method === 'paypal');
       if (method === 'bkash') {
         btnBkash.className = 'py-2.5 px-2 rounded-xl border-2 border-pink-500 bg-pink-500/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer';
         box.className = 'bg-pink-950/20 border border-pink-500/30 rounded-xl p-4 mb-4';
@@ -3875,7 +4231,8 @@
         label.textContent = 'বিকাশ পার্সোনাল নম্বর (Send Money):';
         typeTag.textContent = 'Personal';
         numberEl.textContent = cmsData.settings.bkash;
-        noteEl.innerHTML = `* উপরের নম্বরে <strong class="text-white">৳<span id="instruction-amount">${escapeHtml(amountVal)}</span></strong> Send Money করে নিচের ফর্মে Transaction ID দিন।`;
+        noteEl.innerHTML = `এই নম্বরে <strong class="text-emerald-400">৳<span id="instruction-amount">${escapeHtml(amountVal)}</span></strong> টাকা Send Money করুন, তারপর নিচের ফর্মে Transaction ID দিন।`;
+        if (dsBtn) dsBtn.className = 'mt-3 w-full py-2.5 px-4 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all';
       } else if (method === 'nagad') {
         btnNagad.className = 'py-2.5 px-2 rounded-xl border-2 border-orange-500 bg-orange-500/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer';
         box.className = 'bg-orange-950/20 border border-orange-500/30 rounded-xl p-4 mb-4';
@@ -3883,7 +4240,8 @@
         label.textContent = 'নগদ পার্সোনাল নম্বর (Send Money):';
         typeTag.textContent = 'Personal';
         numberEl.textContent = cmsData.settings.nagad;
-        noteEl.innerHTML = `* উপরের নম্বরে <strong class="text-white">৳<span id="instruction-amount">${escapeHtml(amountVal)}</span></strong> Send Money করে নিচের ফর্মে Transaction ID দিন।`;
+        noteEl.innerHTML = `এই নম্বরে <strong class="text-emerald-400">৳<span id="instruction-amount">${escapeHtml(amountVal)}</span></strong> টাকা Send Money করুন, তারপর নিচের ফর্মে Transaction ID দিন।`;
+        if (dsBtn) dsBtn.className = 'mt-3 w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all';
       } else {
         btnPaypal.className = 'py-2.5 px-2 rounded-xl border-2 border-blue-500 bg-blue-500/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer';
         box.className = 'bg-blue-950/20 border border-blue-500/30 rounded-xl p-4 mb-4';
@@ -3891,7 +4249,7 @@
         label.textContent = 'PayPal ইমেইল অ্যাকাউন্ট:';
         typeTag.textContent = 'PayPal';
         numberEl.textContent = cmsData.settings.paypal;
-        noteEl.innerHTML = `* উপরের PayPal ইমেইলে <strong class="text-white">৳<span id="instruction-amount">${escapeHtml(amountVal)}</span></strong> সমপরিমাণ পেমেন্ট করে নিচের ফর্মে PayPal Transaction ID দিন।`;
+        noteEl.innerHTML = `এই PayPal ইমেইলে <strong class="text-emerald-400">৳<span id="instruction-amount">${escapeHtml(amountVal)}</span></strong> সমপরিমাণ পেমেন্ট করুন, তারপর নিচের ফর্মে Transaction ID দিন।`;
       }
     }
 
@@ -3962,8 +4320,14 @@
       if (activeAppliedCoupon) {
         usedCouponIdx = (cmsData.coupons || []).findIndex(c => c.id === activeAppliedCoupon.id);
         if (usedCouponIdx !== -1) {
-          cmsData.coupons[usedCouponIdx].usedCount = (cmsData.coupons[usedCouponIdx].usedCount || 0) + 1;
-          usedCouponCode = cmsData.coupons[usedCouponIdx].code;
+          const cObj = cmsData.coupons[usedCouponIdx];
+          if (Number(cObj.usedCount || 0) >= Number(cObj.maxUses || 1)) {
+            showToast('দুঃখিত! এই ডিসকাউন্ট কোডের ব্যবহারের সীমা শেষ হয়ে গেছে।');
+            removeCheckoutCoupon();
+            return;
+          }
+          cObj.usedCount = Number(cObj.usedCount || 0) + 1;
+          usedCouponCode = cObj.code;
         }
       }
 
@@ -3981,7 +4345,7 @@
       if (isFirebaseReady && rtdb) {
         rtdb.ref('cmsData/recentBuyers').set(cmsData.recentBuyers).catch(() => {});
         if (usedCouponIdx !== -1) {
-          rtdb.ref(`cmsData/coupons/${usedCouponIdx}/usedCount`).set(cmsData.coupons[usedCouponIdx].usedCount).catch(() => {});
+          rtdb.ref(`cmsData/coupons/${usedCouponIdx}/usedCount`).transaction(curr => (Number(curr) || 0) + 1).catch(() => {});
         }
       }
       renderEntireSite();
@@ -4099,6 +4463,17 @@
       const t = (cmsData.settings && cmsData.settings.texts) || {};
       const status = orderObj.status || 'Pending';
 
+      const underpaidBox = document.getElementById('receipt-underpaid-box');
+      const underpaidDesc = document.getElementById('receipt-underpaid-desc');
+      const timerBox = document.getElementById('receipt-wait-timer-box');
+
+      if (underpaidBox) underpaidBox.classList.add('hidden');
+      if (timerBox) timerBox.classList.add('hidden');
+      if (receiptWaitTimerInterval) {
+        clearInterval(receiptWaitTimerInterval);
+        receiptWaitTimerInterval = null;
+      }
+
       if (cmsData.settings.deliveryMode === 'whatsapp_only') {
         dlContainer.classList.add('hidden');
         statusText.innerHTML = `ধন্যবাদ <span class="text-white font-semibold">${escapeHtml(orderObj.customerName)}</span>! নিচের হোয়াটসঅ্যাপ বাটনে ক্লিক করে আপনার পেমেন্ট রিসিটটি পাঠিয়ে দিন।`;
@@ -4110,6 +4485,16 @@
         dlContainer.classList.remove('hidden');
         statusText.innerHTML = `<span class="text-red-400 font-semibold">দুঃখিত! আপনার দেওয়া পেমেন্ট তথ্য মেলেনি।</span>`;
         dlContainer.innerHTML = `<div class="bg-red-950/50 border border-red-500/40 rounded-xl p-3 text-xs text-red-200">দয়া করে সঠিক TrxID দিয়ে আবার চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।</div>`;
+      } else if (status === 'Underpaid' || (orderObj.remainingAmount && orderObj.remainingAmount > 0)) {
+        dlContainer.classList.add('hidden');
+        const paid = orderObj.paidAmount || 0;
+        const rem = orderObj.remainingAmount || 0;
+        statusText.innerHTML = `<span class="text-amber-300 font-semibold">প্রিয় ${escapeHtml(orderObj.customerName)}, আপনার পাঠানো টাকা অর্ডারের মূল্যের চেয়ে কম হয়েছে।</span>`;
+        if (underpaidBox && underpaidDesc) {
+          underpaidBox.classList.remove('hidden');
+          underpaidDesc.innerHTML = `আপনি এ পর্যন্ত <strong class="text-white">৳${formatToBengaliDigits(paid)}</strong> পাঠিয়েছেন। আরও <strong class="text-amber-300">৳${formatToBengaliDigits(rem)}</strong> বাকি আছে। একই নম্বরে বাকি ৳${formatToBengaliDigits(rem)} পাঠালে অর্ডারটি কনফার্ম হয়ে যাবে।`;
+        }
+        startReceiptWaitTimer(orderObj);
       } else {
         dlContainer.classList.remove('hidden');
         const pendingMsg = t.pendingMsg || 'আপনার পেমেন্ট যাচাই করা হচ্ছে। TrxID / শেষ ৪ ডিজিট ম্যাচ হওয়া মাত্রই ডাউনলোড লিংক এখানে চালু হয়ে যাবে।';
@@ -4122,6 +4507,7 @@
             </div>
             <p class="leading-relaxed">${escapeHtml(pendingMsg)}</p>
           </div>`;
+        startReceiptWaitTimer(orderObj);
       }
     }
 
@@ -4135,8 +4521,11 @@
         if (!data || !data.status) return;
         const localOrders = loadLocalOrders();
         const idx = localOrders.findIndex(o => o.orderId === orderId);
-        if (idx !== -1 && localOrders[idx].status !== data.status) {
+        if (idx !== -1 && (localOrders[idx].status !== data.status || localOrders[idx].remainingAmount !== data.remainingAmount)) {
           localOrders[idx].status = data.status;
+          localOrders[idx].paidAmount = data.paidAmount || 0;
+          localOrders[idx].remainingAmount = data.remainingAmount || 0;
+          localOrders[idx].expectedAmount = data.expectedAmount || 0;
           try { localStorage.setItem(ORDERS_KEY, JSON.stringify(localOrders)); } catch (e) {}
           const recIdEl = document.getElementById('receipt-id');
           if (recIdEl && recIdEl.textContent === orderId) {
@@ -4285,6 +4674,7 @@
 
     function openAdminDashboard() {
       populateAdminSettingsForm();
+      populateAdminTextsForm();
       populateProductCategoryDropdown();
       renderAdminCategoriesList();
       renderAdminProductsList();
@@ -4293,6 +4683,7 @@
       renderAdminVideosList();
       renderAdminFaqsList();
       renderAdminOrdersList();
+      if (typeof renderAgeAnalyticsTab === 'function') renderAgeAnalyticsTab();
 
       const modal = document.getElementById('admin-dashboard-modal');
       modal.classList.remove('hidden');
@@ -4309,14 +4700,17 @@
 
     function switchAdminTab(tabName, btnEl) {
       document.querySelectorAll('.admin-tab-btn').forEach(b => {
-        b.classList.remove('border-emerald-500', 'text-white');
+        b.classList.remove('bg-emerald-500/15', 'border-emerald-500/40', 'text-white', 'active');
         b.classList.add('border-transparent', 'text-zinc-400');
       });
-      btnEl.classList.add('border-emerald-500', 'text-white');
+      btnEl.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-white', 'active');
       btnEl.classList.remove('border-transparent', 'text-zinc-400');
 
       document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      if (tabName === 'texts' && typeof populateAdminTextsForm === 'function') populateAdminTextsForm();
+      if (tabName === 'settings' && typeof populateAdminSettingsForm === 'function') populateAdminSettingsForm();
+      if (tabName === 'age-analytics' && typeof renderAgeAnalyticsTab === 'function') renderAgeAnalyticsTab();
     }
 
     // =========================================================================
@@ -4826,6 +5220,12 @@
       document.getElementById('set-bkash').value = s.bkash;
       document.getElementById('set-nagad').value = s.nagad;
       document.getElementById('set-paypal').value = s.paypal || 'mdforidulislam19910201@gmail.com';
+      const eb = document.getElementById('set-enable-bkash');
+      const en = document.getElementById('set-enable-nagad');
+      const ep = document.getElementById('set-enable-paypal');
+      if (eb) eb.checked = s.enableBkash !== false;
+      if (en) en.checked = s.enableNagad !== false;
+      if (ep) ep.checked = s.enablePaypal !== false;
       document.getElementById('set-whatsapp').value = s.whatsapp;
       document.getElementById('set-delivery-mode').value = s.deliveryMode || 'instant';
       document.getElementById('set-brand-name').value = s.brandName;
@@ -4965,6 +5365,12 @@
       cmsData.settings.bkash = document.getElementById('set-bkash').value.trim();
       cmsData.settings.nagad = document.getElementById('set-nagad').value.trim();
       cmsData.settings.paypal = document.getElementById('set-paypal').value.trim();
+      const eb = document.getElementById('set-enable-bkash');
+      const en = document.getElementById('set-enable-nagad');
+      const ep = document.getElementById('set-enable-paypal');
+      cmsData.settings.enableBkash = eb ? eb.checked : true;
+      cmsData.settings.enableNagad = en ? en.checked : true;
+      cmsData.settings.enablePaypal = ep ? ep.checked : true;
       cmsData.settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
       cmsData.settings.deliveryMode = document.getElementById('set-delivery-mode').value;
       cmsData.settings.brandName = document.getElementById('set-brand-name').value.trim();
@@ -5108,8 +5514,7 @@
 
     function getOrderNumericPrice(o) {
       if (typeof o.numericPrice === 'number' && !isNaN(o.numericPrice)) return o.numericPrice;
-      const cleaned = String(o.price || '0').replace(/[^\d.]/g, '');
-      return parseFloat(cleaned) || 0;
+      return parsePriceNumber(o.price || '0');
     }
 
     function evaluateOrderMatch(order) {
@@ -5122,21 +5527,23 @@
       if (isLast4) {
         const expiresAt = order.last4ExpiresAt || ((order.timestamp || 0) + 4 * 60 * 60 * 1000);
         if (Date.now() > expiresAt && (order.status || 'Pending') === 'Pending') {
-          return { state: 'expired_last4', label: '৪ ঘণ্টা মেয়াদ শেষ — শুধু TrxID দিন', sms: null };
+          return { state: 'expired_last4', label: '৪ ঘণ্টা মেয়াদ শেষ — শুধু TrxID দিন', sms: null, smsList: [] };
         }
-        const matchedSms = liveSmsCache.find(s =>
+        const matchedSmsList = liveSmsCache.filter(s =>
           s.senderPhone &&
           s.senderPhone.endsWith(trx) &&
           Math.abs((s.timestamp || 0) - (order.timestamp || 0)) <= 4 * 60 * 60 * 1000 &&
           (!s.usedForOrderId || s.usedForOrderId === order.orderId)
         );
-        if (!matchedSms) {
-          return { state: 'unmatched', label: 'শেষ ৪ ডিজিট SMS পাওয়া যায়নি', sms: null };
+        if (matchedSmsList.length === 0) {
+          return { state: 'unmatched', label: 'শেষ ৪ ডিজিট SMS পাওয়া যায়নি', sms: null, smsList: [] };
         }
-        if (matchedSms.amount + 0.01 < orderAmt) {
-          return { state: 'amount_mismatch', label: `টাকা কম! (SMS: ৳${matchedSms.amount}, অর্ডার: ৳${orderAmt})`, sms: matchedSms };
+        const totalPaid = matchedSmsList.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+        if (totalPaid + 0.01 < orderAmt) {
+          const remaining = Math.max(0, Math.round((orderAmt - totalPaid) * 100) / 100);
+          return { state: 'amount_mismatch', label: `টাকা কম! (পাওয়া: ৳${totalPaid}, বাকি: ৳${remaining})`, sms: matchedSmsList[0], smsList: matchedSmsList, paidAmount: totalPaid, expectedAmount: orderAmt, remainingAmount: remaining };
         }
-        return { state: 'matched', label: `শেষ ৪ ডিজিট ম্যাচড (৳${matchedSms.amount})`, sms: matchedSms };
+        return { state: 'matched', label: `শেষ ৪ ডিজিট ম্যাচড (৳${totalPaid})`, sms: matchedSmsList[0], smsList: matchedSmsList, paidAmount: totalPaid, expectedAmount: orderAmt, remainingAmount: 0 };
       }
 
       const duplicateApproved = liveOrdersCache.find(other =>
@@ -5145,20 +5552,36 @@
         String(other.trx || '').trim().toUpperCase() === trx
       );
       if (duplicateApproved) {
-        return { state: 'duplicate', label: `ডুপ্লিকেট TrxID (আগে ${duplicateApproved.orderId}-এ ব্যবহৃত)`, sms: null };
+        return { state: 'duplicate', label: `ডুপ্লিকেট TrxID (আগে ${duplicateApproved.orderId}-এ ব্যবহৃত)`, sms: null, smsList: [] };
       }
 
-      const matchedSms = liveSmsCache.find(s => String(s.trxId || '').trim().toUpperCase() === trx);
-      if (!matchedSms) {
-        return { state: 'unmatched', label: 'SMS পাওয়া যায়নি', sms: null };
+      const primarySms = liveSmsCache.find(s => String(s.trxId || '').trim().toUpperCase() === trx);
+      if (!primarySms) {
+        return { state: 'unmatched', label: 'SMS পাওয়া যায়নি', sms: null, smsList: [] };
       }
-      if (matchedSms.usedForOrderId && matchedSms.usedForOrderId !== order.orderId) {
-        return { state: 'duplicate', label: `SMS আগে ${matchedSms.usedForOrderId}-এ ব্যবহৃত`, sms: matchedSms };
+      if (primarySms.usedForOrderId && primarySms.usedForOrderId !== order.orderId) {
+        return { state: 'duplicate', label: `SMS আগে ${primarySms.usedForOrderId}-এ ব্যবহৃত`, sms: primarySms, smsList: [] };
       }
-      if (matchedSms.amount + 0.01 < orderAmt) {
-        return { state: 'amount_mismatch', label: `টাকা কম! (SMS: ৳${matchedSms.amount}, অর্ডার: ৳${orderAmt})`, sms: matchedSms };
+
+      const matchedSmsList = [primarySms];
+      const extraTrx = String(order.extraTrx || '').trim().toUpperCase();
+      liveSmsCache.forEach(s => {
+        if (s === primarySms) return;
+        if (s.usedForOrderId && s.usedForOrderId !== order.orderId) return;
+        const sTrx = String(s.trxId || '').trim().toUpperCase();
+        const sameExtraTrx = extraTrx && sTrx === extraTrx;
+        const sameSenderLater = primarySms.senderPhone && s.senderPhone === primarySms.senderPhone && Math.abs((s.timestamp || 0) - (order.timestamp || 0)) <= 4 * 60 * 60 * 1000;
+        if (sameExtraTrx || sameSenderLater) {
+          matchedSmsList.push(s);
+        }
+      });
+
+      const totalPaid = matchedSmsList.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      if (totalPaid + 0.01 < orderAmt) {
+        const remaining = Math.max(0, Math.round((orderAmt - totalPaid) * 100) / 100);
+        return { state: 'amount_mismatch', label: `টাকা কম! (পাওয়া: ৳${totalPaid}, বাকি: ৳${remaining})`, sms: primarySms, smsList: matchedSmsList, paidAmount: totalPaid, expectedAmount: orderAmt, remainingAmount: remaining };
       }
-      return { state: 'matched', label: `SMS ম্যাচড (৳${matchedSms.amount})`, sms: matchedSms };
+      return { state: 'matched', label: `ভেরিফায়েড (৳${totalPaid})`, sms: primarySms, smsList: matchedSmsList, paidAmount: totalPaid, expectedAmount: orderAmt, remainingAmount: 0 };
     }
 
     let isMatchingRunning = false;
@@ -5171,31 +5594,51 @@
 
         liveOrdersCache.forEach(order => {
           const currentStatus = order.status || 'Pending';
-          if (currentStatus !== 'Pending') return;
+          if (currentStatus !== 'Pending' && currentStatus !== 'Underpaid') return;
           const res = evaluateOrderMatch(order);
-          if (res.state === 'matched' && autoApprove) {
+          if (res.state === 'amount_mismatch') {
+            order.paidAmount = res.paidAmount || 0;
+            order.remainingAmount = res.remainingAmount || 0;
+            order.expectedAmount = res.expectedAmount || 0;
+            if (isFirebaseReady && rtdb) {
+              rtdb.ref(`orderStatus/${cleanOrderKey(order.orderId)}`).set({
+                status: 'Underpaid',
+                paidAmount: order.paidAmount,
+                expectedAmount: order.expectedAmount,
+                remainingAmount: order.remainingAmount,
+                updatedAt: Date.now()
+              }).catch(() => {});
+            }
+          } else if (res.state === 'matched' && autoApprove) {
             autoApprovedCount++;
             order.status = 'Approved';
             order.verifiedAt = Date.now();
-            if (res.sms) res.sms.usedForOrderId = order.orderId;
+            order.paidAmount = res.paidAmount || 0;
+            order.remainingAmount = 0;
+            (res.smsList || (res.sms ? [res.sms] : [])).forEach(s => {
+              s.usedForOrderId = order.orderId;
+              if (isFirebaseReady && rtdb && s._fbKey) {
+                rtdb.ref(`smsLogs/${s._fbKey}`).update({ usedForOrderId: order.orderId }).catch(() => {});
+              }
+            });
+            incrementOrderSoldCounts(order);
 
             if (isFirebaseReady && rtdb && order._fbKey) {
               rtdb.ref(`orders/${order._fbKey}`).update({
                 status: 'Approved',
                 verifiedAt: Date.now(),
+                paidAmount: order.paidAmount,
+                remainingAmount: 0,
                 matchedSmsKey: res.sms ? (res.sms._fbKey || '') : ''
               }).catch(e => console.error('Auto-approve order error:', e));
             }
             if (isFirebaseReady && rtdb) {
               rtdb.ref(`orderStatus/${cleanOrderKey(order.orderId)}`).set({
                 status: 'Approved',
+                paidAmount: order.paidAmount,
+                remainingAmount: 0,
                 updatedAt: Date.now()
               }).catch(() => {});
-            }
-            if (isFirebaseReady && rtdb && res.sms && res.sms._fbKey) {
-              rtdb.ref(`smsLogs/${res.sms._fbKey}`).update({
-                usedForOrderId: order.orderId
-              }).catch(e => console.error('Mark SMS used error:', e));
             }
           }
         });
@@ -5527,6 +5970,670 @@
       showToast('আপডেটেড index.html ডাউনলোড হয়েছে!');
     }
 
+    const WISHLIST_KEY = 'real_rgbd_wishlist_v1';
+    const AGE_GATE_KEY = 'real_rgbd_age_verified_v1';
+    const RATINGS_KEY = 'real_rgbd_ratings_v1';
+    const SOLD_STATS_KEY = 'real_rgbd_sold_stats_v1';
+
+    let wishlistIds = [];
+    try { wishlistIds = JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]'); } catch (e) { wishlistIds = []; }
+    let liveProductRatings = {};
+    try { liveProductRatings = JSON.parse(localStorage.getItem(RATINGS_KEY) || '{}'); } catch (e) { liveProductRatings = {}; }
+    let liveSoldStats = {};
+    try { liveSoldStats = JSON.parse(localStorage.getItem(SOLD_STATS_KEY) || '{}'); } catch (e) { liveSoldStats = {}; }
+
+    let currentDetailProductId = null;
+    let selectedDetailStar = 0;
+    let receiptWaitTimerInterval = null;
+
+    function saveWishlist() {
+      try { localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistIds)); } catch (e) {}
+      const badge = document.getElementById('rail-wishlist-badge');
+      if (badge) {
+        badge.textContent = wishlistIds.length;
+        badge.classList.toggle('hidden', wishlistIds.length === 0);
+      }
+    }
+
+    function toggleWishlist(productId) {
+      const idx = wishlistIds.indexOf(productId);
+      if (idx === -1) {
+        wishlistIds.unshift(productId);
+        showToast('উইশলিস্টে যোগ হয়েছে!');
+      } else {
+        wishlistIds.splice(idx, 1);
+        showToast('উইশলিস্ট থেকে সরানো হয়েছে।');
+      }
+      saveWishlist();
+      renderStorefront();
+      if (currentDetailProductId === productId) {
+        const prod = (cmsData.products || []).find(p => p.id === productId);
+        if (prod) renderDetailExtras(prod);
+      }
+    }
+
+    function toggleWishlistFromDetail() {
+      if (currentDetailProductId) toggleWishlist(currentDetailProductId);
+    }
+
+    function openWishlistModal() {
+      const modal = document.getElementById('wishlist-modal');
+      const container = document.getElementById('wishlist-items-container');
+      if (!modal || !container) return;
+      const items = wishlistIds.map(id => (cmsData.products || []).find(p => p.id === id)).filter(Boolean);
+      if (items.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-zinc-400">আপনার উইশলিস্টে এখনো কোনো প্রোডাক্ট নেই।</div>`;
+      } else {
+        container.innerHTML = items.map(p => `
+          <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <h4 class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(p.title)}</h4>
+              <span class="text-xs font-extrabold text-emerald-400">৳${escapeHtml(p.price)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="closeWishlistModal(); openCheckoutById('${p.id}')" class="px-3 py-1.5 rounded-lg rgb-glow-btn text-white text-xs font-bold cursor-pointer">Buy</button>
+              <button type="button" onclick="toggleWishlist('${p.id}'); openWishlistModal()" class="w-8 h-8 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-400 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-trash text-xs"></i></button>
+            </div>
+          </div>
+        `).join('');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWishlistModal() {
+      const modal = document.getElementById('wishlist-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function getProductSoldCount(prod) {
+      const base = parseInt(prod.soldCount, 10) || 0;
+      const extra = parseInt(liveSoldStats[prod.id], 10) || 0;
+      return base + extra;
+    }
+
+    function incrementOrderSoldCounts(orderObj) {
+      if (!orderObj || orderObj._soldCounted) return;
+      orderObj._soldCounted = true;
+      const items = Array.isArray(orderObj.items) ? orderObj.items : [];
+      items.forEach(item => {
+        if (!item.id) return;
+        liveSoldStats[item.id] = (parseInt(liveSoldStats[item.id], 10) || 0) + 1;
+        if (isFirebaseReady && rtdb) {
+          rtdb.ref(`productStats/${item.id}/soldCount`).transaction(curr => (Number(curr) || 0) + 1).catch(() => {});
+        }
+      });
+      try { localStorage.setItem(SOLD_STATS_KEY, JSON.stringify(liveSoldStats)); } catch (e) {}
+    }
+
+    function getProductRatingSummary(productId) {
+      const list = Array.isArray(liveProductRatings[productId]) ? liveProductRatings[productId] : [];
+      if (list.length === 0) return { avg: '0.0', count: 0 };
+      const sum = list.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
+      return { avg: (sum / list.length).toFixed(1), count: list.length };
+    }
+
+    function selectDetailRatingStar(star) {
+      selectedDetailStar = star;
+      document.querySelectorAll('.star-pick-btn').forEach(btn => {
+        const s = parseInt(btn.getAttribute('data-star'), 10);
+        btn.classList.toggle('text-amber-400', s <= star);
+        btn.classList.toggle('text-zinc-600', s > star);
+      });
+      const txt = document.getElementById('detail-selected-star-text');
+      if (txt) txt.textContent = `${formatToBengaliDigits(star)} স্টার সিলেক্ট হয়েছে`;
+    }
+
+    function submitProductRating() {
+      if (!currentDetailProductId) return;
+      if (!selectedDetailStar || selectedDetailStar < 1 || selectedDetailStar > 5) {
+        showToast('দয়া করে ১ থেকে ৫ স্টারের মধ্যে রেটিং সিলেক্ট করুন।');
+        return;
+      }
+      const name = (document.getElementById('rating-user-name').value || '').trim() || 'একজন ক্রেতা';
+      const comment = (document.getElementById('rating-user-comment').value || '').trim();
+      const entry = { rating: selectedDetailStar, name, comment, timestamp: Date.now() };
+      if (!Array.isArray(liveProductRatings[currentDetailProductId])) {
+        liveProductRatings[currentDetailProductId] = [];
+      }
+      liveProductRatings[currentDetailProductId].unshift(entry);
+      try { localStorage.setItem(RATINGS_KEY, JSON.stringify(liveProductRatings)); } catch (e) {}
+
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref(`productRatings/${currentDetailProductId}`).push(entry).catch(() => {});
+      }
+
+      document.getElementById('rating-user-name').value = '';
+      document.getElementById('rating-user-comment').value = '';
+      selectDetailRatingStar(0);
+      const prod = (cmsData.products || []).find(p => p.id === currentDetailProductId);
+      if (prod) renderDetailExtras(prod);
+      renderStorefront();
+      showToast('আপনার মূল্যবান রেটিংয়ের জন্য ধন্যবাদ!');
+    }
+
+    function renderDetailExtras(prod) {
+      const ratingInfo = getProductRatingSummary(prod.id);
+      const soldTotal = getProductSoldCount(prod);
+      const isWish = wishlistIds.includes(prod.id);
+
+      const rEl = document.getElementById('detail-rating-summary');
+      const sEl = document.getElementById('detail-sold-badge');
+      const wBtn = document.getElementById('detail-wishlist-btn');
+      const revList = document.getElementById('detail-reviews-list');
+
+      if (rEl) rEl.innerHTML = `<i class="fa-solid fa-star"></i> ${ratingInfo.avg} (${formatToBengaliDigits(ratingInfo.count)})`;
+      if (sEl) sEl.innerHTML = `<i class="fa-solid fa-fire"></i> ${formatToBengaliDigits(soldTotal)}টি বিক্রি হয়েছে`;
+      if (wBtn) {
+        wBtn.innerHTML = `<i class="${isWish ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart text-rose-400'}"></i> <span>${isWish ? 'উইশলিস্টে আছে' : 'উইশলিস্ট'}</span>`;
+      }
+      if (revList) {
+        const list = Array.isArray(liveProductRatings[prod.id]) ? liveProductRatings[prod.id] : [];
+        if (list.length === 0) {
+          revList.innerHTML = `<div class="text-[11px] text-zinc-500">এখনো কোনো রিভিউ নেই। আপনিই প্রথম রেটিং দিন!</div>`;
+        } else {
+          revList.innerHTML = list.slice(0, 10).map(r => `
+            <div class="bg-darkBg/80 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-[11px]">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white">${escapeHtml(r.name || 'ক্রেতা')}</span>
+                <span class="text-amber-400 font-bold">★ ${formatToBengaliDigits(r.rating)}</span>
+              </div>
+              ${r.comment ? `<p class="text-zinc-400 mt-0.5">${escapeHtml(r.comment)}</p>` : ''}
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function directSendPayment() {
+      const numEl = document.getElementById('merchant-number');
+      const num = numEl ? numEl.textContent.trim() : '';
+      if (num) {
+        navigator.clipboard.writeText(num).catch(() => {});
+      }
+      showToast('নম্বর কপি হয়েছে! এখন অ্যাপে গিয়ে Send Money-তে Paste করুন।');
+
+      if (selectedPaymentMethod === 'bkash') {
+        setTimeout(() => {
+          window.location.href = 'intent://#Intent;package=com.bKash.customerapp;scheme=bkash;end';
+        }, 300);
+      } else if (selectedPaymentMethod === 'nagad') {
+        setTimeout(() => {
+          window.location.href = 'intent://#Intent;package=com.konasl.nagad;scheme=nagad;end';
+        }, 300);
+      }
+    }
+
+    function submitFreeOrder() {
+      if (!checkoutItemsList || checkoutItemsList.length === 0) return;
+      const name = (document.getElementById('free-cust-name').value || '').trim();
+      const contact = (document.getElementById('free-cust-contact').value || '').trim();
+      if (!name || !contact) {
+        showToast('অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর দিন।');
+        return;
+      }
+
+      let usedCouponCode = '';
+      let usedCouponIdx = -1;
+      if (activeAppliedCoupon) {
+        usedCouponIdx = (cmsData.coupons || []).findIndex(c => c.id === activeAppliedCoupon.id);
+        if (usedCouponIdx !== -1) {
+          const cObj = cmsData.coupons[usedCouponIdx];
+          if (Number(cObj.usedCount || 0) >= Number(cObj.maxUses || 1)) {
+            showToast('দুঃখিত! এই ডিসকাউন্ট কোডের ব্যবহারের সীমা শেষ হয়ে গেছে।');
+            removeCheckoutCoupon();
+            return;
+          }
+          cObj.usedCount = Number(cObj.usedCount || 0) + 1;
+          usedCouponCode = cObj.code;
+        }
+      }
+
+      const orderId = '#RGBD-' + Math.floor(1000 + Math.random() * 9000);
+      const productNames = checkoutItemsList.map(i => i.title).join(', ');
+
+      if (!cmsData.recentBuyers) cmsData.recentBuyers = [];
+      cmsData.recentBuyers.unshift({ id: 'b_' + Date.now(), name, product: checkoutItemsList[0].title, time: 'এইমাত্র' });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cmsData)); } catch (e) {}
+
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('cmsData/recentBuyers').set(cmsData.recentBuyers).catch(() => {});
+        if (usedCouponIdx !== -1) {
+          rtdb.ref(`cmsData/coupons/${usedCouponIdx}/usedCount`).transaction(curr => (Number(curr) || 0) + 1).catch(() => {});
+        }
+      }
+
+      const newOrder = {
+        orderId,
+        date: new Date().toLocaleString('bn-BD'),
+        timestamp: Date.now(),
+        customerName: name,
+        contact,
+        method: 'FREE',
+        verificationType: 'free',
+        trx: 'FREE-COUPON',
+        product: productNames,
+        price: '৳০',
+        numericPrice: 0,
+        couponUsed: usedCouponCode,
+        status: 'Approved',
+        verifiedAt: Date.now(),
+        items: checkoutItemsList.map(i => ({ id: i.id, title: i.title, fileUrl: i.fileUrl || '', fileData: i.fileData || '', fileName: i.fileName || '' }))
+      };
+
+      const localOrders = loadLocalOrders();
+      localOrders.unshift(newOrder);
+      saveLocalOrders(localOrders);
+      liveOrdersCache.unshift(newOrder);
+      incrementOrderSoldCounts(newOrder);
+
+      if (isFirebaseReady && rtdb) {
+        const orderPayload = { ...newOrder, items: newOrder.items.map(i => ({ id: i.id, title: i.title })) };
+        rtdb.ref('orders').push(orderPayload).catch(() => {});
+        const cleanOrderId = orderId.replace(/[^a-zA-Z0-9_-]/g, '');
+        rtdb.ref(`orderStatus/${cleanOrderId}`).set({ status: 'Approved', verifiedAt: Date.now() }).catch(() => {});
+      }
+
+      if (checkoutItemsList.some(i => i.fromCart)) {
+        cartItems = [];
+        saveCartData();
+      }
+      closeCheckoutModal();
+      openReceiptModal(newOrder);
+      updateOrdersIndicator();
+      renderEntireSite();
+      showToast('অভিনন্দন! আপনার ফ্রি অর্ডারটি কনফার্ম হয়েছে।');
+    }
+
+    function startReceiptWaitTimer(orderObj) {
+      const timerBox = document.getElementById('receipt-wait-timer-box');
+      const countText = document.getElementById('receipt-wait-countdown-text');
+      const waPrompt = document.getElementById('receipt-wait-wa-prompt');
+      const waBtn = document.getElementById('receipt-wait-wa-btn');
+      if (!timerBox || !countText || !waPrompt || !waBtn) return;
+
+      timerBox.classList.remove('hidden');
+      const waNum = (cmsData.settings.whatsapp || '8801606484476').replace(/[^0-9]/g, '');
+      const msg = encodeURIComponent(`হ্যালো! আমার অর্ডার ${orderObj.orderId} (${orderObj.product}) এখনো ভেরিফাই হয়নি। মেথড: ${orderObj.method}, কোড/শেষ ৪ ডিজিট: ${orderObj.trx}। অনুগ্রহ করে চেক করে দিন।`);
+      waBtn.href = `https://wa.me/${waNum.startsWith('88') ? waNum : '88' + waNum}?text=${msg}`;
+
+      const updateTick = () => {
+        const elapsed = Math.floor((Date.now() - (orderObj.timestamp || Date.now())) / 1000);
+        const rem = Math.max(0, 60 - elapsed);
+        if (rem > 0) {
+          countText.textContent = `অটো-ভেরিফিকেশন চলছে... (${formatToBengaliDigits(rem)} সেকেন্ড পর WhatsApp অপশন আসবে)`;
+          waPrompt.classList.add('hidden');
+        } else {
+          countText.classList.add('hidden');
+          waPrompt.classList.remove('hidden');
+          if (receiptWaitTimerInterval) {
+            clearInterval(receiptWaitTimerInterval);
+            receiptWaitTimerInterval = null;
+          }
+        }
+      };
+
+      countText.classList.remove('hidden');
+      updateTick();
+      receiptWaitTimerInterval = setInterval(updateTick, 1000);
+    }
+
+    function submitRemainingPaymentTrx() {
+      const inp = document.getElementById('remaining-trx-input');
+      const newTrx = (inp ? inp.value : '').trim().toUpperCase();
+      if (!newTrx || newTrx.length < 4) {
+        showToast('অনুগ্রহ করে সঠিক TrxID লিখুন।');
+        return;
+      }
+      const orderId = document.getElementById('receipt-id') ? document.getElementById('receipt-id').textContent.trim() : '';
+      if (!orderId) return;
+      const localOrders = loadLocalOrders();
+      const target = localOrders.find(o => o.orderId === orderId);
+      if (target) {
+        target.extraTrx = newTrx;
+        saveLocalOrders(localOrders);
+      }
+      const cacheTarget = liveOrdersCache.find(o => o.orderId === orderId);
+      if (cacheTarget) {
+        cacheTarget.extraTrx = newTrx;
+        if (isFirebaseReady && rtdb && cacheTarget._fbKey) {
+          rtdb.ref(`orders/${cacheTarget._fbKey}`).update({ extraTrx: newTrx }).catch(() => {});
+        }
+      }
+      if (inp) inp.value = '';
+      showToast('বাকি টাকার TrxID পাঠানো হয়েছে! শীঘ্রই কনফার্ম হয়ে যাবে।');
+    }
+
+    const VISITOR_AGES_KEY = 'real_rgbd_visitor_ages_v1';
+    let liveVisitorAges = [];
+    try { liveVisitorAges = JSON.parse(localStorage.getItem(VISITOR_AGES_KEY) || '[]'); } catch (e) { liveVisitorAges = []; }
+
+    function closeAgeGateModal() {
+      try { localStorage.setItem(AGE_GATE_KEY, 'true'); } catch (e) {}
+      const modal = document.getElementById('age-gate-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modal.style.display = 'none';
+      }
+    }
+
+    function initAgeGate() {
+      if (cmsData.settings && cmsData.settings.ageGateEnabled === false) return;
+      try {
+        if (localStorage.getItem(AGE_GATE_KEY) === 'true') return;
+      } catch (e) {}
+      const modal = document.getElementById('age-gate-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.style.display = 'flex';
+      }
+    }
+
+    function toggleAgeGateEnabled(enabled) {
+      if (!cmsData.settings) cmsData.settings = {};
+      cmsData.settings.ageGateEnabled = !!enabled;
+      persistCMSData();
+      showToast(enabled ? 'বয়স যাচাই পপ-আপ চালু করা হয়েছে!' : 'বয়স যাচাই পপ-আপ বন্ধ করা হয়েছে!');
+    }
+
+    function recordVisitorAge(ageNum, allowed) {
+      const n = Math.max(1, Math.min(120, Math.round(ageNum)));
+      let bucket = '35+';
+      if (n < 13) bucket = '<13';
+      else if (n <= 17) bucket = '13-17';
+      else if (n <= 24) bucket = '18-24';
+      else if (n <= 34) bucket = '25-34';
+
+      const entry = {
+        age: n,
+        bucket,
+        allowed: !!allowed,
+        timestamp: Date.now(),
+        date: new Date().toLocaleString('bn-BD')
+      };
+      liveVisitorAges.unshift(entry);
+      try { localStorage.setItem(VISITOR_AGES_KEY, JSON.stringify(liveVisitorAges)); } catch (e) {}
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('visitorAges').push(entry).catch(() => {});
+      }
+    }
+
+    function submitAgeGateInput() {
+      const raw = (document.getElementById('age-gate-input').value || '').trim();
+      const age = Math.round(parsePriceNumber(raw));
+      if (!raw || isNaN(age) || age < 1 || age > 120) {
+        showToast('অনুগ্রহ করে আপনার সঠিক বয়স লিখুন (যেমন: 18)।');
+        return;
+      }
+      confirmAgeGate(age >= 13, age);
+    }
+
+    function confirmAgeGate(isAllowed, customAge) {
+      const denied = document.getElementById('age-gate-denied-msg');
+      const ageNum = typeof customAge === 'number' && !isNaN(customAge) ? customAge : (isAllowed ? 18 : 10);
+      try { recordVisitorAge(ageNum, isAllowed); } catch (e) {}
+
+      if (!isAllowed) {
+        if (denied) denied.classList.remove('hidden');
+        return;
+      }
+      if (denied) denied.classList.add('hidden');
+      closeAgeGateModal();
+      showToast('ধন্যবাদ! আপনি এখন সাইটটি ব্যবহার করতে পারবেন।');
+    }
+
+    let uploadedCustomPanelBase64 = '';
+
+    function handleCustomPanelImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedCustomPanelBase64 = canvas.toDataURL('image/jpeg', 0.82);
+          const st = document.getElementById('custom-panel-img-status');
+          if (st) st.textContent = `ছবি প্রস্তুত: ${file.name}`;
+          showToast('ছবি আপলোড হয়েছে! এখন "প্যানেল যোগ করুন" চাপুন।');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addCustomPanelFromAdmin(event) {
+      event.preventDefault();
+      const name = (document.getElementById('custom-panel-name').value || '').trim();
+      const desc = (document.getElementById('custom-panel-desc').value || '').trim();
+      if (!name) return;
+      if (!uploadedCustomPanelBase64) {
+        showToast('দয়া করে প্যানেলের জন্য একটি ছবি আপলোড করুন।');
+        return;
+      }
+      if (!Array.isArray(cmsData.customPanels)) cmsData.customPanels = [];
+      cmsData.customPanels.unshift({
+        id: 'cp_' + Date.now(),
+        name,
+        desc,
+        image: uploadedCustomPanelBase64,
+        enabled: true
+      });
+      uploadedCustomPanelBase64 = '';
+      event.target.reset();
+      const st = document.getElementById('custom-panel-img-status');
+      if (st) st.textContent = 'কোনো ছবি নির্বাচিত হয়নি';
+      persistCMSData();
+      renderAdminCustomPanelsList();
+      showToast('নতুন প্যানেল যোগ হয়েছে!');
+    }
+
+    function toggleCustomPanelItem(id, enabled) {
+      const item = (cmsData.customPanels || []).find(p => p.id === id);
+      if (!item) return;
+      item.enabled = !!enabled;
+      persistCMSData();
+      renderAdminCustomPanelsList();
+    }
+
+    function deleteCustomPanelItem(id) {
+      cmsData.customPanels = (cmsData.customPanels || []).filter(p => p.id !== id);
+      persistCMSData();
+      renderAdminCustomPanelsList();
+      showToast('প্যানেল মুছে ফেলা হয়েছে।');
+    }
+
+    function renderAdminCustomPanelsList() {
+      const box = document.getElementById('admin-custom-panels-list');
+      if (!box) return;
+      const list = cmsData.customPanels || [];
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-xs text-zinc-500">এখনো কোনো কাস্টম প্যানেল যোগ করা হয়নি।</div>`;
+        return;
+      }
+      box.innerHTML = list.map(p => `
+        <div class="bg-darkBg border border-zinc-800 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover shrink-0 border border-zinc-700">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(p.name)}</div>
+              ${p.desc ? `<div class="text-[11px] text-zinc-400 truncate">${escapeHtml(p.desc)}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="flex items-center gap-1.5 text-[11px] text-zinc-300 cursor-pointer">
+              <input type="checkbox" ${p.enabled !== false ? 'checked' : ''} onchange="toggleCustomPanelItem('${p.id}', this.checked)" class="accent-emerald-500">
+              <span>চালু</span>
+            </label>
+            <button type="button" onclick="deleteCustomPanelItem('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-400 text-xs cursor-pointer">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCustomPanelsPublic() {
+      const sec = document.getElementById('custom-panels-section');
+      const grid = document.getElementById('custom-panels-grid');
+      if (!sec || !grid) return;
+      const active = (cmsData.customPanels || []).filter(p => p.enabled !== false);
+      if (active.length === 0) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      grid.innerHTML = active.map(p => `
+        <div class="rgb-border overflow-hidden shadow-xl flex flex-col">
+          <div class="aspect-[16/10] bg-zinc-900 overflow-hidden border-b border-zinc-800">
+            <img src="${p.image}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 space-y-1">
+            <h3 class="text-sm sm:text-base font-bold text-white">${escapeHtml(p.name)}</h3>
+            ${p.desc ? `<p class="text-xs text-zinc-400">${escapeHtml(p.desc)}</p>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAgeAnalyticsTab() {
+      const ageToggle = document.getElementById('toggle-age-gate-enabled');
+      if (ageToggle) ageToggle.checked = !(cmsData.settings && cmsData.settings.ageGateEnabled === false);
+      renderAdminCustomPanelsList();
+      const totalEl = document.getElementById('age-stat-total');
+      const avgEl = document.getElementById('age-stat-avg');
+      const topEl = document.getElementById('age-stat-top-group');
+      const blockedEl = document.getElementById('age-stat-blocked');
+      const graphBox = document.getElementById('age-bar-graph-container');
+      const exactBox = document.getElementById('age-exact-breakdown');
+      if (!totalEl || !graphBox) return;
+
+      const list = Array.isArray(liveVisitorAges) ? liveVisitorAges : [];
+      const total = list.length;
+      const blocked = list.filter(x => x.allowed === false || Number(x.age) < 13).length;
+      const avg = total > 0 ? (list.reduce((s, x) => s + (Number(x.age) || 0), 0) / total).toFixed(1) : '0';
+
+      const buckets = [
+        { key: '<13', label: '১৩ বছরের কম (<13)', color: 'from-red-500 to-rose-600' },
+        { key: '13-17', label: '১৩ - ১৭ বছর', color: 'from-amber-400 to-orange-500' },
+        { key: '18-24', label: '১৮ - ২৪ বছর', color: 'from-emerald-400 to-teal-500' },
+        { key: '25-34', label: '২৫ - ৩৪ বছর', color: 'from-cyan-400 to-blue-500' },
+        { key: '35+', label: '৩৫+ বছর', color: 'from-purple-400 to-indigo-500' }
+      ];
+
+      const counts = { '<13': 0, '13-17': 0, '18-24': 0, '25-34': 0, '35+': 0 };
+      const exactAgeCounts = {};
+      list.forEach(item => {
+        const b = item.bucket || (item.age < 13 ? '<13' : item.age <= 17 ? '13-17' : item.age <= 24 ? '18-24' : item.age <= 34 ? '25-34' : '35+');
+        counts[b] = (counts[b] || 0) + 1;
+        const a = Number(item.age) || 0;
+        if (a > 0) exactAgeCounts[a] = (exactAgeCounts[a] || 0) + 1;
+      });
+
+      let topGroup = '-';
+      let topCount = 0;
+      buckets.forEach(b => {
+        if (counts[b.key] > topCount) {
+          topCount = counts[b.key];
+          topGroup = b.label;
+        }
+      });
+
+      totalEl.textContent = formatToBengaliDigits(total);
+      avgEl.textContent = total > 0 ? `${avg} বছর` : '০';
+      topEl.textContent = topCount > 0 ? topGroup : '-';
+      blockedEl.textContent = formatToBengaliDigits(blocked);
+
+      const maxVal = Math.max(1, ...Object.values(counts));
+      graphBox.innerHTML = buckets.map(b => {
+        const cnt = counts[b.key] || 0;
+        const pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+        const barW = total > 0 ? Math.max(cnt > 0 ? 4 : 0, Math.round((cnt / maxVal) * 100)) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-zinc-200">${b.label}</span>
+              <span class="font-bold text-white">${formatToBengaliDigits(cnt)} জন (${formatToBengaliDigits(pct)}%)</span>
+            </div>
+            <div class="w-full h-4 bg-darkBg border border-zinc-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${b.color} rounded-full transition-all duration-500" style="width: ${barW}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const sortedAges = Object.entries(exactAgeCounts).sort((a, b) => b[1] - a[1]).slice(0, 15);
+      if (exactBox) {
+        exactBox.innerHTML = sortedAges.length === 0
+          ? `<span class="text-xs text-zinc-500">এখনো কোনো ভিজিটরের বয়স রেকর্ড হয়নি।</span>`
+          : sortedAges.map(([age, c]) => `
+              <span class="px-3 py-1.5 rounded-xl bg-darkBg border border-zinc-700 text-xs font-semibold text-zinc-200">
+                ${formatToBengaliDigits(age)} বছর: <strong class="text-emerald-400">${formatToBengaliDigits(c)} জন</strong>
+              </span>
+            `).join('');
+      }
+    }
+
+    function clearVisitorAges() {
+            liveVisitorAges = [];
+      try { localStorage.removeItem(VISITOR_AGES_KEY); } catch (e) {}
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('visitorAges').remove().catch(() => {});
+      }
+      renderAgeAnalyticsTab();
+      showToast('ভিজিটর বয়স ডাটা ক্লিয়ার করা হয়েছে।');
+    }
+
+    // Listen to live productRatings & productStats in RTDB if ready
+    setTimeout(() => {
+      if (isFirebaseReady && rtdb) {
+        rtdb.ref('productRatings').on('value', (snap) => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            const parsed = {};
+            Object.entries(val).forEach(([pid, entries]) => {
+              if (entries && typeof entries === 'object') {
+                parsed[pid] = Object.values(entries).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+              }
+            });
+            liveProductRatings = parsed;
+            try { localStorage.setItem(RATINGS_KEY, JSON.stringify(liveProductRatings)); } catch (e) {}
+            renderStorefront();
+            if (currentDetailProductId) {
+              const p = (cmsData.products || []).find(x => x.id === currentDetailProductId);
+              if (p) renderDetailExtras(p);
+            }
+          }
+        });
+        rtdb.ref('productStats').on('value', (snap) => {
+          const val = snap.val();
+          if (val && typeof val === 'object') {
+            const counts = {};
+            Object.entries(val).forEach(([pid, obj]) => {
+              counts[pid] = (obj && obj.soldCount) ? Number(obj.soldCount) : 0;
+            });
+            liveSoldStats = counts;
+            try { localStorage.setItem(SOLD_STATS_KEY, JSON.stringify(liveSoldStats)); } catch (e) {}
+            renderStorefront();
+          }
+        });
+      }
+      saveWishlist();
+      initAgeGate();
+    }, 300);
+
+
     window.addEventListener('DOMContentLoaded', () => {
       renderEntireSite();
       initFirebaseRealtimeSync();
@@ -5534,5 +6641,57 @@
       startLiveBuyersTickerAnimation();
     });
   </script>
+
+
+  <!-- ======================================================================= -->
+  <!-- WISHLIST MODAL                                                          -->
+  <!-- ======================================================================= -->
+  <div id="wishlist-modal" onclick="if(event.target===this) closeWishlistModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div class="bg-cardBg border border-zinc-800 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-heart text-rose-400"></i>
+          <span>আমার উইশলিস্ট (Wishlist)</span>
+        </h3>
+        <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="wishlist-items-container" class="p-5 space-y-3 max-h-[65vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- AGE VERIFICATION POPUP MODAL (13+)                                      -->
+  <!-- ======================================================================= -->
+  <div id="age-gate-modal" onclick="if(event.target===this) closeAgeGateModal()" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-lg">
+    <div class="relative bg-cardBg border border-zinc-800 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-7 text-center space-y-4">
+      <button type="button" onclick="closeAgeGateModal()" aria-label="বন্ধ করুন" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h3 id="age-gate-title" class="text-xl font-extrabold text-white">আপনার বয়স কত?</h3>
+      <p id="age-gate-reason" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">বাচ্চারা যাতে প্রবেশ না করতে পারে, তাই আপনার বয়স যাচাই করা হচ্ছে।</p>
+      <div class="space-y-2.5 pt-1">
+        <input type="text" inputmode="numeric" id="age-gate-input" placeholder="আপনার বয়স লিখুন (যেমন: 18 বা ১৮)" class="w-full bg-darkBg border border-zinc-700 focus:border-emerald-500 rounded-xl px-4 py-2.5 text-sm text-white text-center outline-none">
+        <button type="button" onclick="submitAgeGateInput()" class="w-full py-3 rounded-xl rgb-glow-btn text-white font-bold text-sm cursor-pointer">
+          বয়স যাচাই করে প্রবেশ করুন
+        </button>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="confirmAgeGate(true, 18)" class="py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs cursor-pointer">
+            ১৩ বছর বা বেশি
+          </button>
+          <button type="button" onclick="confirmAgeGate(false, 10)" class="py-2.5 rounded-xl bg-red-950/50 hover:bg-red-900/50 border border-red-500/30 text-red-300 font-bold text-xs cursor-pointer">
+            ১৩ বছরের কম
+          </button>
+        </div>
+      </div>
+      <p id="age-gate-denied-msg" class="hidden text-xs font-semibold text-red-400 bg-red-950/40 border border-red-500/30 rounded-xl p-2.5">
+        দুঃখিত! বাচ্চাদের নিরাপত্তার জন্য ১৩ বছরের কম বয়সীদের এই ওয়েবসাইটে প্রবেশের অনুমতি নেই।
+      </p>
+    </div>
+  </div>
 
 </body></html>
