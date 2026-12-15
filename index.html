@@ -6868,16 +6868,16 @@
       const text = String(rawText || '').trim();
       let provider = 'MOBILE';
       if (/bkash|বিকাশ/i.test(text)) provider = 'BKASH';
-      else if (/nagad|নগদ|Money\s+Received\.?[\s\S]*TxnID/i.test(text)) provider = 'NAGAD';
+      else if (/nagad|নগদ/i.test(text)) provider = 'NAGAD';
       else if (/rocket|রকেট|dbbl/i.test(text)) provider = 'ROCKET';
 
       const trxMatch = text.match(/(?:TrxID|TxnID|TxnId|Transaction\s*ID|Trans\s*ID|Trx\s*ID|TRX)[:\s#-]*([A-Z0-9]{6,20})/i);
       const trxId = trxMatch ? trxMatch[1].toUpperCase() : '';
 
-      const amtMatch = text.match(/(?:received\s+Tk\.?|Amount[:\s]*Tk\.?|Tk\.?|BDT|৳)\s*([\d,]+(?:\.\d{1,2})?)/i);
+      const amtMatch = text.match(/(?:received\s+Tk|Amount[:\s]*Tk|Tk|BDT|৳)\s*([\d,]+(?:\.\d{1,2})?)/i);
       const amount = amtMatch ? parseFloat(amtMatch[1].replace(/,/g, '')) : 0;
 
-      const phoneMatch = text.match(/(?:from|Sender)[:\s]*(?:\+?88)?(01[3-9]\d{8})/i);
+      const phoneMatch = text.match(/(?:from|Sender)[:\s]*(01[3-9]\d{8})/i);
       const senderPhone = phoneMatch ? phoneMatch[1] : '';
 
       return { provider, trxId, amount: isNaN(amount) ? 0 : amount, senderPhone };
