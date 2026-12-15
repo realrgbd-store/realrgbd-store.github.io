@@ -5652,16 +5652,19 @@
 
       const matchedSmsList = [primarySms];
       const extraTrx = String(order.extraTrx || '').trim().toUpperCase();
-      liveSmsCache.forEach(s => {
-        if (s === primarySms) return;
-        if (s.usedForOrderId && s.usedForOrderId !== order.orderId) return;
-        const sTrx = String(s.trxId || '').trim().toUpperCase();
-        const sameExtraTrx = extraTrx && sTrx === extraTrx;
-        const sameSenderLater = primarySms.senderPhone && s.senderPhone === primarySms.senderPhone && Math.abs((s.timestamp || 0) - (order.timestamp || 0)) <= 4 * 60 * 60 * 1000;
-        if (sameExtraTrx || sameSenderLater) {
-          matchedSmsList.push(s);
-        }
-      });
+      const primaryAmt = Number(primarySms.amount) || 0;
+      if (primaryAmt + 0.01 < orderAmt || extraTrx) {
+        liveSmsCache.forEach(s => {
+          if (s === primarySms) return;
+          if (s.usedForOrderId && s.usedForOrderId !== order.orderId) return;
+          const sTrx = String(s.trxId || '').trim().toUpperCase();
+          const sameExtraTrx = extraTrx && sTrx === extraTrx;
+          const sameSenderLater = (primaryAmt + 0.01 < orderAmt) && primarySms.senderPhone && s.senderPhone === primarySms.senderPhone && Math.abs((s.timestamp || 0) - (order.timestamp || 0)) <= 4 * 60 * 60 * 1000;
+          if (sameExtraTrx || sameSenderLater) {
+            matchedSmsList.push(s);
+          }
+        });
+      }
 
       const totalPaid = matchedSmsList.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
       if (totalPaid + 0.01 < orderAmt) {
@@ -5889,7 +5892,7 @@
         return;
       }
 
-      smsList.innerHTML = liveSmsCache.map(s => `
+      smsList.innerHTML = liveSmsCache.map((s, idx) => `
         <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
@@ -5901,11 +5904,14 @@
             <div class="text-[11px] text-zinc-400 line-clamp-2">${escapeHtml(s.rawText)}</div>
             <div class="text-[10px] text-zinc-500">${escapeHtml(s.date || '')}</div>
           </div>
-          <div class="shrink-0">
+          <div class="shrink-0 flex items-center gap-2">
             ${s.usedForOrderId
               ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">ব্যবহৃত (${escapeHtml(s.usedForOrderId)})</span>`
               : `<span class="px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300">অব্যবহৃত</span>`
             }
+            <button type="button" onclick="deleteSingleSms(${idx})" class="px-2.5 py-1 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/30 text-red-300 font-semibold cursor-pointer" title="এই SMS ডিলিট করুন">
+              <i class="fa-solid fa-trash"></i>
+            </button>
           </div>
         </div>
       `).join('');
@@ -5972,9 +5978,42 @@
             ${status !== 'Approved' ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.orderId)}', 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold cursor-pointer"><i class="fa-solid fa-check mr-1"></i>Approve করুন</button>` : ''}
             ${status !== 'Rejected' ? `<button type="button" onclick="updateOrderStatus('${escapeHtml(o.orderId)}', 'Rejected')" class="px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/30 text-red-300 font-semibold cursor-pointer"><i class="fa-solid fa-xmark mr-1"></i>Reject</button>` : ''}
             ${waPhone ? `<a href="https://wa.me/${waPhone.startsWith('88') ? waPhone : '88' + waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-300 font-semibold inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i>WhatsApp-এ মেসেজ</a>` : ''}
+            <button type="button" onclick="deleteSingleOrder('${escapeHtml(o.orderId)}')" class="ml-auto px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900 border border-red-500/30 text-red-300 font-semibold cursor-pointer inline-flex items-center gap-1">
+              <i class="fa-solid fa-trash"></i>ডিলিট
+            </button>
           </div>
         </div>`;
       }).join('');
+    }
+
+    function deleteSingleOrder(orderId) {
+      const target = liveOrdersCache.find(o => o.orderId === orderId);
+      liveOrdersCache = liveOrdersCache.filter(o => o.orderId !== orderId);
+      const localOrders = loadLocalOrders().filter(o => o.orderId !== orderId);
+      try { localStorage.setItem(ORDERS_KEY, JSON.stringify(localOrders)); } catch (e) {}
+      if (isFirebaseReady && rtdb) {
+        if (target && target._fbKey) {
+          rtdb.ref(`orders/${target._fbKey}`).remove().catch(() => {});
+        }
+        const key = cleanOrderKey(orderId);
+        if (key) rtdb.ref(`orderStatus/${key}`).remove().catch(() => {});
+      }
+      renderAdminOrdersList();
+      renderAdminVerificationTab();
+      updateOrdersIndicator();
+      showToast(`অর্ডার ${orderId} ডিলিট করা হয়েছে।`);
+    }
+
+    function deleteSingleSms(idx) {
+      const target = liveSmsCache[idx];
+      if (!target) return;
+      liveSmsCache.splice(idx, 1);
+      try { localStorage.setItem(SMS_STORAGE_KEY, JSON.stringify(liveSmsCache)); } catch (e) {}
+      if (isFirebaseReady && rtdb && target._fbKey) {
+        rtdb.ref(`smsLogs/${target._fbKey}`).remove().catch(() => {});
+      }
+      renderAdminVerificationTab();
+      showToast('SMS লগটি ডিলিট করা হয়েছে।');
     }
 
     function clearOrdersLog() {
