@@ -4425,19 +4425,7 @@
         }
       } catch (e) {}
       if (isFirebaseReady && rtdb) {
-        const pushedRef = rtdb.ref('orders').push(newOrderObj);
-        if (pushedRef && pushedRef.key) {
-          newOrderObj._fbKey = pushedRef.key;
-          try {
-            const curLocal = loadLocalOrders();
-            const lIdx = curLocal.findIndex(o => o.orderId === newOrderObj.orderId);
-            if (lIdx !== -1) {
-              curLocal[lIdx]._fbKey = pushedRef.key;
-              localStorage.setItem(ORDERS_KEY, JSON.stringify(curLocal));
-            }
-          } catch (e) {}
-        }
-        pushedRef.then(() => {
+        rtdb.ref('orders').push(newOrderObj).then(() => {
           pingAutoVerifier();
         }).catch((err) => {
           console.error('Firebase order push error:', err);
@@ -6437,13 +6425,13 @@
     }
 
     const APPS_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxzsFEYZGZ0T4v3S6v0uEwh1YJUA2tFA-eYZbZLwrSXF6fJ7nM6s2KPLmtoiG0KoeI/exec";
-    function pingAutoVerifier(payload) {
+    function pingAutoVerifier() {
       try {
         fetch(APPS_SCRIPT_WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload || { action: 'match' })
+          body: JSON.stringify({ action: 'match' })
         }).catch(() => {});
       } catch (e) {}
     }
@@ -6466,16 +6454,13 @@
       const cacheTarget = liveOrdersCache.find(o => o.orderId === orderId);
       if (cacheTarget) {
         cacheTarget.extraTrx = newTrx;
-      }
-      const fbKey = (target && target._fbKey) || (cacheTarget && cacheTarget._fbKey) || '';
-      if (isFirebaseReady && rtdb && fbKey) {
-        rtdb.ref(`orders/${fbKey}`).update({ extraTrx: newTrx }).then(() => {
-          pingAutoVerifier({ action: 'match', orderId, extraTrx: newTrx });
-        }).catch(() => {
-          pingAutoVerifier({ action: 'match', orderId, extraTrx: newTrx });
-        });
-      } else {
-        pingAutoVerifier({ action: 'match', orderId, extraTrx: newTrx });
+        if (isFirebaseReady && rtdb && cacheTarget._fbKey) {
+          rtdb.ref(`orders/${cacheTarget._fbKey}`).update({ extraTrx: newTrx }).then(() => {
+            pingAutoVerifier();
+          }).catch(() => {});
+        } else {
+          pingAutoVerifier();
+        }
       }
       if (inp) inp.value = '';
       showToast('বাকি টাকার TrxID পাঠানো হয়েছে! শীঘ্রই কনফার্ম হয়ে যাবে।');
